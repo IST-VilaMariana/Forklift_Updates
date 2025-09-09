@@ -1,0 +1,14 @@
+{
+  "launcher": {
+    "version": "1.0.0",
+    "asset": "Launcher-1.0.0.exe",
+    "sha256": "D458E38CC6B8003EBF57DAA583362E927525E9A4231EED8A9FCF16F43C9D2BE9",
+    "tag": "v1.0.0"
+  },
+  "simulator": {
+    "version": "1.0.0",
+    "asset": "ForkliftSim-1.0.0.zip",
+    "sha256": "F1D2684E31C3886CD75FE6116B8E625D04970C00BBF949392A626349328BA05A",
+    "tag": "v1.0.0"
+  }
+}
