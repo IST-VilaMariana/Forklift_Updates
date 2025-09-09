@@ -1,0 +1,4 @@
+G:\Projects\Backup\C#\Launcher\obj\Debug\net8.0\ForkliftLauncher.GeneratedMSBuildEditorConfig.editorconfig
+G:\Projects\Backup\C#\Launcher\obj\Debug\net8.0\ForkliftLauncher.AssemblyInfoInputs.cache
+G:\Projects\Backup\C#\Launcher\obj\Debug\net8.0\ForkliftLauncher.AssemblyInfo.cs
+G:\Projects\Backup\C#\Launcher\obj\Debug\net8.0\ForkliftLauncher.csproj.CoreCompileInputs.cache

@@ -1,0 +1,2 @@
+G:\Projects\Backup\C#\Launcher\publish\ForkliftLauncher.pdb
+G:\Projects\Backup\C#\Launcher\publish\ForkliftLauncher.exe
