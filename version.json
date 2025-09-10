@@ -2,7 +2,7 @@
   "launcher": {
     "version": "1.5.3",
     "asset": "Launcher-1.5.3.zip",
-    "sha256": "CB5CC5290E1F68C925299072C5BE62FDFB702191851C401D5A8D556B657F2030",
+    "sha256": "538AF3A393B50ECF4FF3419174085055905A5140799360932D94814722C5D571",
     "tag": "v1.5.3"
   },
   "simulator": {
