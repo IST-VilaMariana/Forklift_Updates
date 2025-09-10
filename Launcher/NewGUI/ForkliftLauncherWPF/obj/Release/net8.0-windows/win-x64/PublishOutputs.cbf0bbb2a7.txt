@@ -1,0 +1,2 @@
+D:\PC\Projects\Forklift_Updates\Launcher\NewGUI\publish\ForkliftLauncherWPF.pdb
+D:\PC\Projects\Forklift_Updates\Launcher\NewGUI\publish\ForkliftLauncherWPF.exe
