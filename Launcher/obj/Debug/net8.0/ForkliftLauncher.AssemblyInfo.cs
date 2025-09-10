@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ForkliftLauncher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+145cf42a95295cd9fdc738a0d1cb8d7529d5d15d")]
 [assembly: System.Reflection.AssemblyProductAttribute("ForkliftLauncher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ForkliftLauncher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

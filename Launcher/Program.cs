@@ -15,18 +15,18 @@ internal class Program
     const string REPO = "Forklift_Updates";
     const string VERSION_JSON_URL_API = $"https://api.github.com/repos/{OWNER}/{REPO}/contents/version.json?ref=main";
 
-    // Paths locais
-    static readonly string AppDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ForkliftSim", "Launcher");
-    static readonly string BuildDir = Path.Combine(@"C:\ForkliftSim", "build");
-    static readonly string TempDir = Path.Combine(Path.GetTempPath(), "ForkliftSimLauncher");
-    static readonly string LocalStatePath = Path.Combine(AppDir, "local.json");
-    static readonly string LogsDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ForkliftSim", "logs");
+    // Paths locais - todos relativos à pasta do executável
+    static readonly string BaseDir = AppDomain.CurrentDomain.BaseDirectory;
+    static readonly string AppDir = BaseDir; // para compatibilidade
+    static readonly string BuildDir = Path.Combine(BaseDir, "build");
+    static readonly string TempDir = Path.Combine(BaseDir, "temp");
+    static readonly string LocalStatePath = Path.Combine(BaseDir, "local.json");
+    static readonly string LogsDir = Path.Combine(BaseDir, "logs");
     static readonly string LogPath = Path.Combine(LogsDir, "launcher.log");
     static readonly string UpdaterBatName = "updater.bat";
-    
     // Paths adicionais
-    static readonly string ConfigPath = Path.Combine(AppDir, "cfg.bin");
-    static readonly string PreferencesPath = Path.Combine(AppDir, "preferences.json");
+    static readonly string ConfigPath = Path.Combine(BaseDir, "cfg.bin");
+    static readonly string PreferencesPath = Path.Combine(BaseDir, "preferences.json");
 
     static async Task<int> Main(string[] args)
     {
@@ -43,15 +43,7 @@ internal class Program
             var token = GetSavedToken();
             if (string.IsNullOrEmpty(token))
             {
-                token = Environment.GetEnvironmentVariable("FORKLIFT_GITHUB_TOKEN") ?? "";
-                if (string.IsNullOrEmpty(token))
-                {
-                    Log("ATENÇÃO: Nenhum token configurado. Configure token no arquivo cfg.bin (veja instruções).");
-                }
-                else
-                {
-                    SaveToken(token);
-                }
+                Log("ATENÇÃO: Nenhum token configurado. Coloque o token no arquivo key.txt na mesma pasta do Launcher.");
             }
 
             var local = LoadLocalState();
@@ -210,33 +202,17 @@ internal class Program
     {
         try
         {
-            if (!File.Exists(ConfigPath)) return null;
-            var encrypted = File.ReadAllBytes(ConfigPath);
-            var decrypted = ProtectedData.Unprotect(encrypted, null, DataProtectionScope.LocalMachine);
-            return Encoding.UTF8.GetString(decrypted);
+            string keyPath = Path.Combine(BaseDir, "key.txt");
+            if (!File.Exists(keyPath)) return null;
+            return File.ReadAllText(keyPath).Trim();
         }
         catch (Exception ex)
         {
-            Log("Falha ao ler token (cfg.bin): " + ex.Message);
+            Log("Falha ao ler token (key.txt): " + ex.Message);
             return null;
         }
     }
-
-    static void SaveToken(string token)
-    {
-        try
-        {
-            var bytes = Encoding.UTF8.GetBytes(token);
-            var encrypted = ProtectedData.Protect(bytes, null, DataProtectionScope.LocalMachine);
-            Directory.CreateDirectory(Path.GetDirectoryName(ConfigPath)!);
-            File.WriteAllBytes(ConfigPath, encrypted);
-            Log("Token salvo com sucesso.");
-        }
-        catch (Exception ex)
-        {
-            Log("Falha ao salvar token: " + ex.Message);
-        }
-    }
+    // SaveToken removido pois não é mais necessário
 
     static void RestorePreferencesFromBackup(string prefsBackup)
     {
@@ -490,8 +466,8 @@ del ""%~f0""";
     {
         try
         {
-            string simExe = FindSimulatorExe(BuildDir);
-            if (simExe == null)
+            string? simExe = FindSimulatorExe(BuildDir);
+            if (string.IsNullOrEmpty(simExe))
             {
                 Log($"Executável do simulador não encontrado em {BuildDir}");
                 return;
@@ -501,7 +477,7 @@ del ""%~f0""";
             Process.Start(new ProcessStartInfo
             {
                 FileName = simExe,
-                WorkingDirectory = Path.GetDirectoryName(simExe)
+                WorkingDirectory = Path.GetDirectoryName(simExe) ?? BaseDir
             });
         }
         catch (Exception ex)

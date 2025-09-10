@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "G:\\Projects\\Backup\\C#\\Launcher\\ForkliftLauncher.csproj": {}
+    "D:\\PC\\Projects\\Forklift_Updates\\Launcher\\ForkliftLauncher.csproj": {}
   },
   "projects": {
-    "G:\\Projects\\Backup\\C#\\Launcher\\ForkliftLauncher.csproj": {
+    "D:\\PC\\Projects\\Forklift_Updates\\Launcher\\ForkliftLauncher.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "G:\\Projects\\Backup\\C#\\Launcher\\ForkliftLauncher.csproj",
+        "projectUniqueName": "D:\\PC\\Projects\\Forklift_Updates\\Launcher\\ForkliftLauncher.csproj",
         "projectName": "ForkliftLauncher",
-        "projectPath": "G:\\Projects\\Backup\\C#\\Launcher\\ForkliftLauncher.csproj",
-        "packagesPath": "C:\\Users\\SN1091065\\.nuget\\packages\\",
-        "outputPath": "G:\\Projects\\Backup\\C#\\Launcher\\obj\\",
+        "projectPath": "D:\\PC\\Projects\\Forklift_Updates\\Launcher\\ForkliftLauncher.csproj",
+        "packagesPath": "C:\\Users\\Ian\\.nuget\\packages\\",
+        "outputPath": "D:\\PC\\Projects\\Forklift_Updates\\Launcher\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\SN1091065\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\Ian\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -49,12 +45,6 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
-            "Microsoft.NET.ILLink.Tasks": {
-              "suppressParent": "All",
-              "target": "Package",
-              "version": "[8.0.5, )",
-              "autoReferenced": true
-            },
             "System.IO.Compression.ZipFile": {
               "target": "Package",
               "version": "[4.3.0, )"
@@ -75,31 +65,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
-              "version": "[8.0.5, 8.0.5]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Runtime.win-x64",
-              "version": "[8.0.5, 8.0.5]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
-              "version": "[8.0.5, 8.0.5]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.300/PortableRuntimeIdentifierGraph.json"
-        }
-      },
-      "runtimes": {
-        "win-x64": {
-          "#import": []
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
