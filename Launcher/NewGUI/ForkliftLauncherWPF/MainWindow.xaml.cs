@@ -39,9 +39,18 @@ namespace ForkliftLauncherWPF
             ProgressBar.Value = 0;
 
             var launcher = new LauncherService(this);
-            await launcher.RunLauncherFlowAsync();
+            int result = await launcher.RunLauncherFlowAsync();
 
-            StartButton.IsEnabled = true;
+            if (result == 0)
+            {
+                // Sucesso: fechar o launcher (aplicação)
+                Application.Current.Shutdown();
+            }
+            else
+            {
+                // Em caso de erro, reabilita o botão para tentar novamente
+                StartButton.IsEnabled = true;
+            }
         }
     }
 }
