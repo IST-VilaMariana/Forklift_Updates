@@ -6,9 +6,9 @@
     "tag": "v1.5.3"
   },
   "simulator": {
-    "version": "1.1.0",
-    "asset": "ForkliftSim-1.1.0.zip",
-    "sha256": "17fda6df2b328e50e92ae2d2660de67c6057fc1628fe0a491fd680460c0e16ed",
-    "tag": "v1.1.0"
+   "version": "1.0.0",
+    "asset": "ForkliftSim-1.0.0.zip",
+    "sha256": "F1D2684E31C3886CD75FE6116B8E625D04970C00BBF949392A626349328BA05A",
+    "tag": "v1.0.0"
   }
 }
