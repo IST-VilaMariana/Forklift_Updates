@@ -82,11 +82,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates - Testes\\NewGUI\\ForkliftLauncherWPF\\ForkliftLauncherWPF.csproj",
+      "projectUniqueName": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates\\NewGUI\\ForkliftLauncherWPF\\ForkliftLauncherWPF.csproj",
       "projectName": "ForkliftLauncherWPF",
-      "projectPath": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates - Testes\\NewGUI\\ForkliftLauncherWPF\\ForkliftLauncherWPF.csproj",
+      "projectPath": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates\\NewGUI\\ForkliftLauncherWPF\\ForkliftLauncherWPF.csproj",
       "packagesPath": "C:\\Users\\Ian\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates - Testes\\NewGUI\\ForkliftLauncherWPF\\obj\\",
+      "outputPath": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates\\NewGUI\\ForkliftLauncherWPF\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Ian\\AppData\\Roaming\\NuGet\\NuGet.Config",

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "FfGS/mJhRBU=",
+  "dgSpecHash": "ujiz3jECmt8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates - Testes\\NewGUI\\ForkliftLauncherWPF\\ForkliftLauncherWPF.csproj",
+  "projectFilePath": "C:\\Users\\Ian\\Documents\\Projects\\Forklift_Updates\\NewGUI\\ForkliftLauncherWPF\\ForkliftLauncherWPF.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Ian\\.nuget\\packages\\microsoft.net.illink.tasks\\8.0.7\\microsoft.net.illink.tasks.8.0.7.nupkg.sha512",
     "C:\\Users\\Ian\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\8.0.7\\microsoft.netcore.app.runtime.win-x64.8.0.7.nupkg.sha512",
