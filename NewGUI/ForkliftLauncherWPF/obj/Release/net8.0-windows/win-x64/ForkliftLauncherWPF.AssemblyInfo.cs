@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ForkliftLauncherWPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+166dfdd988ac6b738733dc2b787c1dfba0eb86da")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f0387d7fb20ee98ccca084b23720c1da86c63d05")]
 [assembly: System.Reflection.AssemblyProductAttribute("ForkliftLauncherWPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ForkliftLauncherWPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
