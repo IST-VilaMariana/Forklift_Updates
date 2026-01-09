@@ -50,6 +50,23 @@ namespace LauncherCore
                 Directory.CreateDirectory(Path.GetDirectoryName(ConfigPath)!);
 
                 Log("Launcher start");
+                Log($"[Diagnóstico] BaseDir: {BaseDir}");
+                Log($"[Diagnóstico] LocalStatePath: {LocalStatePath}");
+                
+                // Testar permissões de escrita no BaseDir
+                try
+                {
+                    string testFile = Path.Combine(BaseDir, "write_test.tmp");
+                    File.WriteAllText(testFile, "test");
+                    File.Delete(testFile);
+                    Log("[Diagnóstico] Permissões de escrita no BaseDir: OK");
+                }
+                catch (Exception ex)
+                {
+                    Log($"[Diagnóstico] ERRO: Sem permissões de escrita no BaseDir! {ex.Message}");
+                    Log("[Diagnóstico] O launcher pode precisar ser executado como Administrador ou instalado em outra pasta.");
+                }
+                
                 ReportStatus("Lendo token do key.txt...", 5);
                 var token = GetSavedToken();
                 if (string.IsNullOrEmpty(token))
@@ -59,6 +76,22 @@ namespace LauncherCore
 
                 ReportStatus("Lendo local.json...", 10);
                 var local = LoadLocalState();
+                
+                // Incrementar contador de acessos e salvar
+                try
+                {
+                    local.AccessCount++;
+                    local.LastAccess = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    Log($"[Main] Incrementando AccessCount para {local.AccessCount}, LastAccess={local.LastAccess}");
+                    SaveLocalState(local);
+                    Log($"[Main] AccessCount salvo com sucesso");
+                }
+                catch (Exception exAccess)
+                {
+                    Log($"[Main] Erro ao incrementar/salvar AccessCount: {exAccess.Message}");
+                    // Não bloquear execução por causa disso
+                }
+                
                 ReportStatus("Buscando version.json remoto...", 20);
                 var remote = await FetchRemoteVersions(token);
                 if (remote == null)
@@ -89,8 +122,10 @@ namespace LauncherCore
                             return 1;
                         }
                         // Atualiza local.json com a nova versão ANTES de sair
+                        Log($"[AutoUpdate] Atualizando local.json: LauncherVersion de {local.LauncherVersion} para {remote.Launcher.Version}");
                         local.LauncherVersion = remote.Launcher.Version;
                         SaveLocalState(local);
+                        Log($"[AutoUpdate] local.json atualizado. Preparando para sair e executar updater.bat...");
                         // Copiar todos os arquivos extraídos para a pasta do launcher (exceto updater.bat)
                         string batPath = Path.Combine(TempDir, UpdaterBatName);
                         File.WriteAllText(batPath, MakeUpdaterBatContent());
@@ -125,7 +160,18 @@ namespace LauncherCore
             }
             catch (Exception ex)
             {
-                Log("Erro crítico: " + ex);
+                Log("========================================");
+                Log("ERRO CRÍTICO NO LAUNCHER");
+                Log($"Tipo: {ex.GetType().Name}");
+                Log($"Mensagem: {ex.Message}");
+                Log($"StackTrace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Log($"InnerException: {ex.InnerException.Message}");
+                    Log($"InnerException StackTrace: {ex.InnerException.StackTrace}");
+                }
+                Log("========================================");
+                ReportStatus("Erro crítico. Verifique o log.", 0);
                 return 1;
             }
         }
@@ -139,6 +185,8 @@ namespace LauncherCore
         {
             public string LauncherVersion { get; set; } = "0.0.0";
             public string SimulatorVersion { get; set; } = "0.0.0";
+            public int AccessCount { get; set; } = 0;
+            public string LastAccess { get; set; } = "";
         }
 
         class RemoteVersions
@@ -160,18 +208,23 @@ namespace LauncherCore
         {
             try
             {
+                Log($"[LoadLocalState] Tentando ler de: {LocalStatePath}");
                 if (!File.Exists(LocalStatePath))
                 {
+                    Log("[LoadLocalState] Arquivo não existe. Criando novo com versões 0.0.0");
                     var def = new LocalState();
                     SaveLocalState(def);
                     return def;
                 }
                 var json = File.ReadAllText(LocalStatePath);
-                return JsonSerializer.Deserialize<LocalState>(json) ?? new LocalState();
+                Log($"[LoadLocalState] Conteúdo lido: {json}");
+                var state = JsonSerializer.Deserialize<LocalState>(json) ?? new LocalState();
+                Log($"[LoadLocalState] LauncherVersion={state.LauncherVersion}, SimulatorVersion={state.SimulatorVersion}, AccessCount={state.AccessCount}");
+                return state;
             }
             catch (Exception ex)
             {
-                Log("Erro ao ler local.json: " + ex.Message);
+                Log("[LoadLocalState] Erro ao ler local.json: " + ex.Message);
                 return new LocalState();
             }
         }
@@ -180,22 +233,76 @@ namespace LauncherCore
         {
             try
             {
+                Log($"[SaveLocalState] >>> INICIO DA OPERAÇÃO <<<");
+                Log($"[SaveLocalState] Tentando salvar em: {LocalStatePath}");
+                Log($"[SaveLocalState] LauncherVersion={s.LauncherVersion}, SimulatorVersion={s.SimulatorVersion}, AccessCount={s.AccessCount}, LastAccess={s.LastAccess}");
                 Directory.CreateDirectory(Path.GetDirectoryName(LocalStatePath)!);
-                File.WriteAllText(LocalStatePath, JsonSerializer.Serialize(s, new JsonSerializerOptions { WriteIndented = true }));
-                Log("local.json atualizado com sucesso em: " + LocalStatePath);
+                var json = JsonSerializer.Serialize(s, new JsonSerializerOptions { WriteIndented = true });
+                Log($"[SaveLocalState] JSON a ser escrito: {json}");
+                
+                // Usar FileStream com flush explícito
+                using (FileStream fs = new FileStream(LocalStatePath, FileMode.Create, FileAccess.Write, FileShare.None))
+                using (StreamWriter sw = new StreamWriter(fs, Encoding.UTF8))
+                {
+                    sw.Write(json);
+                    sw.Flush();
+                    fs.Flush(true); // flush com commit no disco
+                    Log($"[SaveLocalState] FileStream escrito e flush executado");
+                }
+                
+                Log($"[SaveLocalState] Arquivo escrito com sucesso em: {LocalStatePath}");
+                // Verificar se foi realmente escrito
+                if (File.Exists(LocalStatePath))
+                {
+                    var verify = File.ReadAllText(LocalStatePath);
+                    Log($"[SaveLocalState] Verificação - arquivo existe e contém: {verify}");
+                    
+                    // Double-check: deserializar e comparar
+                    try
+                    {
+                        var verifyState = JsonSerializer.Deserialize<LocalState>(verify);
+                        if (verifyState?.AccessCount == s.AccessCount && verifyState?.LauncherVersion == s.LauncherVersion)
+                        {
+                            Log($"[SaveLocalState] >>> SUCESSO CONFIRMADO - Dados correspondem! <<<");
+                        }
+                        else
+                        {
+                            Log($"[SaveLocalState] AVISO: Dados não correspondem após escrita!");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Log($"[SaveLocalState] Erro ao verificar deserialização: {ex.Message}");
+                    }
+                }
+                else
+                {
+                    Log($"[SaveLocalState] >>> ERRO CRITICO: Arquivo não encontrado após escrita! <<<");
+                }
             }
-            catch (UnauthorizedAccessException)
+            catch (UnauthorizedAccessException ex)
             {
+                Log($"[SaveLocalState] UnauthorizedAccessException: {ex.Message}");
                 string fallbackPath = Path.Combine(TempDir, "local.json");
                 try
                 {
-                    File.WriteAllText(fallbackPath, JsonSerializer.Serialize(s, new JsonSerializerOptions { WriteIndented = true }));
-                    Log($"Permissão negada para salvar em AppDir. local.json salvo temporariamente em: {fallbackPath}");
+                    Log($"[SaveLocalState] Tentando fallback em: {fallbackPath}");
+                    var json = JsonSerializer.Serialize(s, new JsonSerializerOptions { WriteIndented = true });
+                    File.WriteAllText(fallbackPath, json);
+                    Log($"[SaveLocalState] Permissão negada para salvar em AppDir. local.json salvo temporariamente em: {fallbackPath}");
+                    Log($"[SaveLocalState] ATENÇÃO: Próxima execução do launcher lerá de {LocalStatePath}, não do fallback!");
                 }
                 catch (Exception ex2)
                 {
-                    Log("Falha crítica ao salvar local.json: " + ex2.Message);
+                    Log($"[SaveLocalState] Falha crítica ao salvar local.json no fallback: {ex2.Message}");
                 }
+            }
+            catch (Exception ex)
+            {
+                Log($"[SaveLocalState] >>> ERRO INESPERADO <<<");
+                Log($"[SaveLocalState] Tipo: {ex.GetType().Name}");
+                Log($"[SaveLocalState] Mensagem: {ex.Message}");
+                Log($"[SaveLocalState] StackTrace: {ex.StackTrace}");
             }
         }
 
@@ -404,7 +511,7 @@ namespace LauncherCore
         // Novo updater.bat: copia todos os arquivos da pasta extraída para a pasta do launcher
         string MakeUpdaterBatContent()
         {
-            return "@echo off\r\nsetlocal\r\nset PID=%1\r\nset TARGETDIR=%2\r\nset SOURCEDIR=%3\r\nset EXENAME=%4\r\n:WAITLOOP\r\ntasklist /FI \"PID eq %PID%\" | findstr /I %PID% >nul\r\nif %ERRORLEVEL%==0 (\r\n    timeout /t 1 >nul\r\n    goto WAITLOOP\r\n)\r\nxcopy /Y /E /H /R /C \"%SOURCEDIR%\\*\" \"%TARGETDIR%\\\"\r\nstart \"\" \"%TARGETDIR%\\%EXENAME%\"\r\ndel \"%~f0\"";
+            return "@echo off\r\nsetlocal\r\nset PID=%1\r\nset TARGETDIR=%2\r\nset SOURCEDIR=%3\r\nset EXENAME=%4\r\nset BACKUP1=%TEMP%\\local.json.bak\r\nset BACKUP2=%TEMP%\\preferences.json.bak\r\n:WAITLOOP\r\ntasklist /FI \"PID eq %PID%\" | findstr /I %PID% >nul\r\nif %ERRORLEVEL%==0 (\r\n    timeout /t 1 >nul\r\n    goto WAITLOOP\r\n)\r\nif exist \"%TARGETDIR%\\local.json\" copy /Y \"%TARGETDIR%\\local.json\" \"%BACKUP1%\"\r\nif exist \"%TARGETDIR%\\preferences.json\" copy /Y \"%TARGETDIR%\\preferences.json\" \"%BACKUP2%\"\r\nxcopy /Y /E /H /R /C \"%SOURCEDIR%\\*\" \"%TARGETDIR%\\\"\r\nif exist \"%BACKUP1%\" copy /Y \"%BACKUP1%\" \"%TARGETDIR%\\local.json\"\r\nif exist \"%BACKUP2%\" copy /Y \"%BACKUP2%\" \"%TARGETDIR%\\preferences.json\"\r\nstart \"\" \"%TARGETDIR%\\%EXENAME%\"\r\ndel \"%~f0\"";
         }
 
         async Task UpdateSimulator(RemoteVersions remote, LocalState local, string? token)

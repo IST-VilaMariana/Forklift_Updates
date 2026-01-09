@@ -1,0 +1,7 @@
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\ForkliftLauncherWPF.pdb
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\D3DCompiler_47_cor3.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\PenImc_cor3.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\PresentationNative_cor3.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\vcruntime140_cor3.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\wpfgfx_cor3.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\ForkliftLauncherWPF.exe
