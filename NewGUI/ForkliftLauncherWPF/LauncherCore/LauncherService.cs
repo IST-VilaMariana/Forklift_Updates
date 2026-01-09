@@ -204,17 +204,25 @@ namespace LauncherCore
                         
                         Log($"[AutoUpdate] local.json atualizado. Preparando para sair e executar updater.bat...");
                         Log($"========================================");
-                        // Copiar todos os arquivos extraídos para a pasta do launcher (exceto updater.bat)
+                        
+                        // A pasta fonte deve ser onde o executável está (não o extractDir raiz)
+                        string sourceDir = Path.GetDirectoryName(newExe)!;
+                        Log($"[AutoUpdate] Pasta fonte dos arquivos: {sourceDir}");
+                        Log($"[AutoUpdate] Executável: {exeName}");
+                        Log($"[AutoUpdate] Destino: {AppDir}");
+                        
                         string batPath = Path.Combine(TempDir, UpdaterBatName);
                         File.WriteAllText(batPath, MakeUpdaterBatContent());
-                        // Passar a pasta extraída para o updater.bat
+                        Log($"[AutoUpdate] updater.bat criado em: {batPath}");
+                        
                         ProcessStartInfo psi = new ProcessStartInfo
                         {
                             FileName = batPath,
-                            Arguments = $"{Process.GetCurrentProcess().Id} \"{AppDir}\" \"{extractDir}\" \"{exeName}\"",
+                            Arguments = $"{Process.GetCurrentProcess().Id} \"{AppDir}\" \"{sourceDir}\" \"{exeName}\"",
                             CreateNoWindow = true,
                             UseShellExecute = false
                         };
+                        Log($"[AutoUpdate] Argumentos do updater: PID={Process.GetCurrentProcess().Id} TARGET={AppDir} SOURCE={sourceDir} EXE={exeName}");
                         Process.Start(psi);
                         Log("Chamei o updater e vou sair para permitir a troca dos arquivos do launcher.");
                         return 0;
