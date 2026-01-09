@@ -112,20 +112,98 @@ namespace LauncherCore
                         // Extrair o zip para uma pasta temporária
                         string extractDir = Path.Combine(TempDir, $"launcher_extract_{remote.Launcher.Version}");
                         if (Directory.Exists(extractDir)) Directory.Delete(extractDir, true);
+                        Log($"[AutoUpdate] Extraindo zip para: {extractDir}");
                         System.IO.Compression.ZipFile.ExtractToDirectory(newZip, extractDir);
+                        Log($"[AutoUpdate] Extração completa. Listando arquivos extraídos:");
+                        
+                        // Listar toda a estrutura extraída
+                        var allFiles = Directory.GetFiles(extractDir, "*.*", SearchOption.AllDirectories);
+                        foreach (var file in allFiles)
+                        {
+                            Log($"[AutoUpdate] Arquivo: {file.Replace(extractDir, "").TrimStart('\\')}");
+                        }
+                        
                         // Encontrar o novo exe dentro do zip extraído
                         string exeName = Path.GetFileName(Process.GetCurrentProcess().MainModule!.FileName!);
+                        Log($"[AutoUpdate] Procurando por executável: {exeName}");
+                        
                         string? newExe = Directory.GetFiles(extractDir, exeName, SearchOption.AllDirectories).FirstOrDefault();
                         if (string.IsNullOrEmpty(newExe))
                         {
-                            Log($"Novo executável {exeName} não encontrado no zip extraído.");
-                            return 1;
+                            Log($"[AutoUpdate] ERRO: Novo executável {exeName} não encontrado no zip extraído.");
+                            Log($"[AutoUpdate] Tentando procurar por qualquer .exe...");
+                            var anyExe = Directory.GetFiles(extractDir, "*.exe", SearchOption.AllDirectories).ToArray();
+                            if (anyExe.Length > 0)
+                            {
+                                Log($"[AutoUpdate] Executáveis encontrados:");
+                                foreach (var exe in anyExe)
+                                {
+                                    Log($"[AutoUpdate]   - {Path.GetFileName(exe)}");
+                                }
+                                // Usar o primeiro .exe encontrado
+                                newExe = anyExe[0];
+                                Log($"[AutoUpdate] Usando: {newExe}");
+                                exeName = Path.GetFileName(newExe);
+                            }
+                            else
+                            {
+                                Log($"[AutoUpdate] ERRO CRÍTICO: Nenhum executável encontrado no zip!");
+                                return 1;
+                            }
+                        }
+                        else
+                        {
+                            Log($"[AutoUpdate] Executável encontrado: {newExe}");
                         }
                         // Atualiza local.json com a nova versão ANTES de sair
-                        Log($"[AutoUpdate] Atualizando local.json: LauncherVersion de {local.LauncherVersion} para {remote.Launcher.Version}");
+                        Log($"========================================");
+                        Log($"[AutoUpdate] >>> INICIANDO ATUALIZAÇÃO DE LOCAL.JSON <<<");
+                        Log($"[AutoUpdate] Versão ANTES: LauncherVersion={local.LauncherVersion}");
+                        Log($"[AutoUpdate] Versão REMOTA: {remote.Launcher.Version}");
+                        Log($"[AutoUpdate] Atualizando local.json...");
+                        
                         local.LauncherVersion = remote.Launcher.Version;
+                        local.AccessCount++; // Incrementar para registrar esta atualização
+                        local.LastAccess = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                        
+                        Log($"[AutoUpdate] Versão DEPOIS: LauncherVersion={local.LauncherVersion}");
+                        Log($"[AutoUpdate] Chamando SaveLocalState...");
                         SaveLocalState(local);
+                        Log($"[AutoUpdate] SaveLocalState retornou.");
+                        
+                        // Aguardar um pouco para garantir que o arquivo foi escrito no disco
+                        System.Threading.Thread.Sleep(500);
+                        Log($"[AutoUpdate] Sleep concluído. Verificando se arquivo foi salvo...");
+                        
+                        // Verificar se realmente foi salvo
+                        try
+                        {
+                            if (File.Exists(LocalStatePath))
+                            {
+                                var verifyJson = File.ReadAllText(LocalStatePath);
+                                var verifyState = JsonSerializer.Deserialize<LocalState>(verifyJson);
+                                Log($"[AutoUpdate] Verificação FINAL: LauncherVersion no arquivo = {verifyState?.LauncherVersion}");
+                                if (verifyState?.LauncherVersion == remote.Launcher.Version)
+                                {
+                                    Log($"[AutoUpdate] >>> CONFIRMAÇÃO: local.json FOI ATUALIZADO CORRETAMENTE! <<<");
+                                }
+                                else
+                                {
+                                    Log($"[AutoUpdate] >>> ERRO: local.json NÃO FOI ATUALIZADO! Valor esperado: {remote.Launcher.Version}, Valor no arquivo: {verifyState?.LauncherVersion} <<<");
+                                }
+                            }
+                            else
+                            {
+                                Log($"[AutoUpdate] >>> ERRO CRÍTICO: local.json NÃO EXISTE! <<<");
+                            }
+                        }
+                        catch (Exception exVerify)
+                        {
+                            Log($"[AutoUpdate] Erro ao verificar local.json: {exVerify.Message}");
+                        }
+                        
                         Log($"[AutoUpdate] local.json atualizado. Preparando para sair e executar updater.bat...");
+                        Log($"========================================");
                         // Copiar todos os arquivos extraídos para a pasta do launcher (exceto updater.bat)
                         string batPath = Path.Combine(TempDir, UpdaterBatName);
                         File.WriteAllText(batPath, MakeUpdaterBatContent());
@@ -178,7 +256,42 @@ namespace LauncherCore
 
         #region Helpers
 
-        void Log(string message) => _progress.Log(message);
+        void Log(string message)
+        {
+            string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            string logMessage = $"[{timestamp}] {message}";
+            
+            // Sempre escrever em arquivo
+            try
+            {
+                Directory.CreateDirectory(LogsDir);
+                File.AppendAllText(LogPath, logMessage + Environment.NewLine);
+            }
+            catch (Exception ex)
+            {
+                // Se falhar, tentar em temp
+                try
+                {
+                    string tempLog = Path.Combine(Path.GetTempPath(), "forklift_launcher.log");
+                    File.AppendAllText(tempLog, $"[FALLBACK] {logMessage} | Erro original: {ex.Message}" + Environment.NewLine);
+                }
+                catch
+                {
+                    // Ignorar se falhar completamente
+                }
+            }
+            
+            // Também reportar para a UI
+            try
+            {
+                _progress?.Log(message);
+            }
+            catch
+            {
+                // Ignorar se _progress falhar
+            }
+        }
+        
         void ReportStatus(string message, int percent) => _progress.ReportStatus(message, percent);
 
         class LocalState
@@ -511,7 +624,7 @@ namespace LauncherCore
         // Novo updater.bat: copia todos os arquivos da pasta extraída para a pasta do launcher
         string MakeUpdaterBatContent()
         {
-            return "@echo off\r\nsetlocal\r\nset PID=%1\r\nset TARGETDIR=%2\r\nset SOURCEDIR=%3\r\nset EXENAME=%4\r\nset BACKUP1=%TEMP%\\local.json.bak\r\nset BACKUP2=%TEMP%\\preferences.json.bak\r\n:WAITLOOP\r\ntasklist /FI \"PID eq %PID%\" | findstr /I %PID% >nul\r\nif %ERRORLEVEL%==0 (\r\n    timeout /t 1 >nul\r\n    goto WAITLOOP\r\n)\r\nif exist \"%TARGETDIR%\\local.json\" copy /Y \"%TARGETDIR%\\local.json\" \"%BACKUP1%\"\r\nif exist \"%TARGETDIR%\\preferences.json\" copy /Y \"%TARGETDIR%\\preferences.json\" \"%BACKUP2%\"\r\nxcopy /Y /E /H /R /C \"%SOURCEDIR%\\*\" \"%TARGETDIR%\\\"\r\nif exist \"%BACKUP1%\" copy /Y \"%BACKUP1%\" \"%TARGETDIR%\\local.json\"\r\nif exist \"%BACKUP2%\" copy /Y \"%BACKUP2%\" \"%TARGETDIR%\\preferences.json\"\r\nstart \"\" \"%TARGETDIR%\\%EXENAME%\"\r\ndel \"%~f0\"";
+            return "@echo off\r\nsetlocal\r\nset PID=%1\r\nset TARGETDIR=%2\r\nset SOURCEDIR=%3\r\nset EXENAME=%4\r\nset BACKUP1=%TEMP%\\local.json.bak\r\nset BACKUP2=%TEMP%\\preferences.json.bak\r\necho [UPDATER] Aguardando processo %PID% terminar...\r\n:WAITLOOP\r\ntasklist /FI \"PID eq %PID%\" | findstr /I %PID% >nul\r\nif %ERRORLEVEL%==0 (\r\n    timeout /t 1 >nul\r\n    goto WAITLOOP\r\n)\r\necho [UPDATER] Processo terminado. Fazendo backup de local.json...\r\nif exist \"%TARGETDIR%\\local.json\" (\r\n    copy /Y \"%TARGETDIR%\\local.json\" \"%BACKUP1%\"\r\n    echo [UPDATER] Backup de local.json criado\r\n) else (\r\n    echo [UPDATER] AVISO: local.json nao existe para backup\r\n)\r\nif exist \"%TARGETDIR%\\preferences.json\" (\r\n    copy /Y \"%TARGETDIR%\\preferences.json\" \"%BACKUP2%\"\r\n    echo [UPDATER] Backup de preferences.json criado\r\n)\r\necho [UPDATER] Copiando arquivos novos...\r\nxcopy /Y /E /H /R /C \"%SOURCEDIR%\\*\" \"%TARGETDIR%\\\"\r\necho [UPDATER] Restaurando local.json...\r\nif exist \"%BACKUP1%\" (\r\n    copy /Y \"%BACKUP1%\" \"%TARGETDIR%\\local.json\"\r\n    echo [UPDATER] local.json restaurado\r\n) else (\r\n    echo [UPDATER] ERRO: Backup de local.json nao encontrado!\r\n)\r\nif exist \"%BACKUP2%\" (\r\n    copy /Y \"%BACKUP2%\" \"%TARGETDIR%\\preferences.json\"\r\n    echo [UPDATER] preferences.json restaurado\r\n)\r\necho [UPDATER] Iniciando launcher...\r\nstart \"\" \"%TARGETDIR%\\%EXENAME%\"\r\necho [UPDATER] Limpando arquivo updater...\r\ndel \"%~f0\"";
         }
 
         async Task UpdateSimulator(RemoteVersions remote, LocalState local, string? token)
