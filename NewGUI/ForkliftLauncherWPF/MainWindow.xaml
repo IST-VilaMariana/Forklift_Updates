@@ -27,13 +27,31 @@
         Define a aparência visual de todos os componentes
     -->
     <Window.Resources>
-        <!-- Estilo da barra de progresso - tema vermelho/preto -->
+        <!-- Estilo da barra de progresso - tema vermelho/preto com cantos arredondados -->
         <Style x:Key="ModernProgressBar" TargetType="ProgressBar">
             <Setter Property="Background" Value="#2a2a2a"/>
             <Setter Property="Foreground" Value="#cc0000"/>
             <Setter Property="BorderBrush" Value="#cc0000"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Height" Value="30"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <Grid>
+                                <Border x:Name="PART_Track" />
+                                <Border x:Name="PART_Indicator" 
+                                        Background="{TemplateBinding Foreground}" 
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="7"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
         
         <!-- Estilo do botão principal - tema vermelho com hover -->
@@ -78,6 +96,29 @@
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Padding" Value="10"/>
         </Style>
+        
+        <!-- Estilo do botão de expandir/colapsar logs -->
+        <Style x:Key="ToggleLogButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#cc0000"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                Padding="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2a2a2a"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     
     <!-- 
@@ -87,40 +128,63 @@
     <Grid>
         <!-- Definição de linhas para organização vertical -->
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Cabeçalho com título -->
+            <RowDefinition Height="Auto"/> <!-- Cabeçalho com título e logo -->
             <RowDefinition Height="Auto"/> <!-- Status atual -->
             <RowDefinition Height="Auto"/> <!-- Barra de progresso -->
-            <RowDefinition Height="*"/>    <!-- Área de log (ocupa espaço disponível) -->
+            <RowDefinition Height="Auto"/> <!-- Controle de log (botão expandir/colapsar) -->
+            <RowDefinition Height="Auto"/> <!-- Área de log (expansível) -->
             <RowDefinition Height="Auto"/> <!-- Botão de ação -->
         </Grid.RowDefinitions>
         
         <!-- 
-            CABEÇALHO - TÍTULO DA APLICAÇÃO
+            CABEÇALHO - TÍTULO DA APLICAÇÃO E LOGO
             Grid.Row="0" - Primeira linha
         -->
-        <StackPanel Grid.Row="0" Margin="0,20,0,10" HorizontalAlignment="Center">
-            <!-- Título principal em vermelho -->
-            <TextBlock Text="FORKLIFT" 
-                       FontSize="42" 
-                       FontWeight="Bold" 
-                       Foreground="#cc0000" 
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,5">
-                <!-- Efeito de sombra para dar profundidade -->
-                <TextBlock.Effect>
-                    <DropShadowEffect Color="#cc0000" 
-                                      BlurRadius="20" 
-                                      ShadowDepth="0" 
-                                      Opacity="0.8"/>
-                </TextBlock.Effect>
-            </TextBlock>
-            <!-- Subtítulo em branco -->
-            <TextBlock Text="LAUNCHER SYSTEM" 
-                       FontSize="14" 
-                       FontWeight="Normal" 
-                       Foreground="#cccccc" 
-                       HorizontalAlignment="Center"/>
-        </StackPanel>
+        <Grid Grid.Row="0" Margin="0,20,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/> <!-- Logo -->
+                <ColumnDefinition Width="*"/>    <!-- Título -->
+                <ColumnDefinition Width="Auto"/> <!-- Espaço direito -->
+            </Grid.ColumnDefinitions>
+            
+            <!-- Logo da empresa (esquerda) -->
+            <Image x:Name="CompanyLogo" 
+                   Grid.Column="0"
+                   Height="80" 
+                   Width="80"
+                   Margin="20,0,10,0"
+                   VerticalAlignment="Center"
+                   Stretch="Uniform"
+                   Source="company_logo.png"
+                   Visibility="Collapsed"/>
+            
+            <!-- Título centralizado -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- Título principal em vermelho -->
+                <TextBlock x:Name="AppNameText"
+                           Text="FORKLIFT" 
+                           FontSize="42" 
+                           FontWeight="Bold" 
+                           Foreground="#cc0000" 
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,5">
+                    <!-- Efeito de sombra para dar profundidade -->
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#cc0000" 
+                                          BlurRadius="20" 
+                                          ShadowDepth="0" 
+                                          Opacity="0.8"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <!-- Subtítulo em branco -->
+                <TextBlock x:Name="AppSubtitleText"
+                           Text="LAUNCHER SYSTEM" 
+                           FontSize="14" 
+                           FontWeight="Normal" 
+                           Foreground="#cccccc" 
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
         
         <!-- 
             LINHA DECORATIVA
@@ -165,7 +229,7 @@
         <!-- 
             BARRA DE PROGRESSO
             Grid.Row="2" - Terceira linha
-            Mostra visualmente o progresso da operação (0-100%)
+            Mostra visualmente o progresso da operação (0-100%) com cantos arredondados
         -->
         <StackPanel Grid.Row="2" Margin="20,10,20,10">
             <!-- Container da barra com informação de percentual -->
@@ -194,7 +258,7 @@
                            Margin="5,0,0,0"/>
             </Grid>
             
-            <!-- Barra de progresso visual -->
+            <!-- Barra de progresso visual com cantos arredondados -->
             <ProgressBar x:Name="ProgressBar" 
                          Style="{StaticResource ModernProgressBar}" 
                          Minimum="0" 
@@ -204,47 +268,84 @@
         </StackPanel>
         
         <!-- 
-            ÁREA DE LOG
-            Grid.Row="3" - Quarta linha (ocupa espaço restante)
-            Exibe todas as mensagens de log em tempo real
+            CONTROLE DE EXPANSÃO DOS LOGS
+            Grid.Row="3" - Quarta linha
+            Botão para mostrar/ocultar a área de logs
         -->
         <Border Grid.Row="3" 
                 Background="#0d0d0d" 
                 BorderBrush="#cc0000" 
-                BorderThickness="2" 
-                Margin="20,10,20,10" 
-                CornerRadius="3">
+                BorderThickness="2,2,2,0" 
+                Margin="20,10,20,0" 
+                CornerRadius="3,3,0,0">
             <Grid>
-                <!-- Label "Log:" no topo -->
-                <TextBlock Text="LOG:" 
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Label "Console de Logs:" -->
+                <TextBlock Grid.Column="0"
+                           Text="CONSOLE DE LOGS:" 
                            FontSize="10" 
                            Foreground="#999999" 
                            FontWeight="Bold" 
-                           Margin="10,8,0,0" 
-                           VerticalAlignment="Top"/>
+                           Margin="10,8,0,8" 
+                           VerticalAlignment="Center"/>
                 
-                <!-- Área de texto rolável para exibir logs -->
-                <ScrollViewer Margin="10,30,10,10" 
-                              VerticalScrollBarVisibility="Auto" 
-                              HorizontalScrollBarVisibility="Auto">
-                    <TextBox x:Name="LogTextBox" 
-                             Style="{StaticResource LogTextBox}" 
-                             IsReadOnly="True" 
-                             TextWrapping="Wrap" 
-                             AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Auto"
-                             HorizontalScrollBarVisibility="Auto"
-                             Text="Aguardando início da operação..."/>
-                </ScrollViewer>
+                <!-- Botão de expandir/colapsar -->
+                <Button Grid.Column="2"
+                        x:Name="ToggleLogsButton"
+                        Style="{StaticResource ToggleLogButton}"
+                        Width="30"
+                        Height="30"
+                        Margin="0,0,5,0"
+                        Click="ToggleLogsButton_Click"
+                        ToolTip="Clique para expandir/colapsar os logs">
+                    <TextBlock x:Name="ToggleLogsIcon" 
+                               Text="▼" 
+                               FontSize="14" 
+                               FontWeight="Bold"
+                               Foreground="#cc0000"/>
+                </Button>
             </Grid>
         </Border>
         
         <!-- 
+            ÁREA DE LOG (EXPANSÍVEL)
+            Grid.Row="4" - Quinta linha
+            Exibe todas as mensagens de log em tempo real
+        -->
+        <Border x:Name="LogArea"
+                Grid.Row="4" 
+                Background="#0d0d0d" 
+                BorderBrush="#cc0000" 
+                BorderThickness="2,0,2,2" 
+                Margin="20,0,20,10" 
+                CornerRadius="0,0,3,3"
+                Height="0"
+                Visibility="Collapsed">
+            <ScrollViewer Margin="10,10,10,10" 
+                          VerticalScrollBarVisibility="Auto" 
+                          HorizontalScrollBarVisibility="Auto">
+                <TextBox x:Name="LogTextBox" 
+                         Style="{StaticResource LogTextBox}" 
+                         IsReadOnly="True" 
+                         TextWrapping="Wrap" 
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         Text="Aguardando início da operação..."/>
+            </ScrollViewer>
+        </Border>
+        
+        <!-- 
             BOTÃO DE AÇÃO PRINCIPAL
-            Grid.Row="4" - Quinta linha (rodapé)
+            Grid.Row="5" - Sexta linha (rodapé)
             Botão que muda de "Iniciar" para "Prosseguir" conforme o estado
         -->
-        <StackPanel Grid.Row="4" Margin="0,10,0,30" HorizontalAlignment="Center">
+        <StackPanel Grid.Row="5" Margin="0,10,0,30" HorizontalAlignment="Center">
             <Button x:Name="StartButton" 
                     Content="INICIAR" 
                     Style="{StaticResource ModernButton}" 

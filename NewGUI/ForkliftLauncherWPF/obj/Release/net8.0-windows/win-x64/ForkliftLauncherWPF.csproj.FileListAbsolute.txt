@@ -1922,3 +1922,6 @@ C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWP
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Release\net8.0-windows\win-x64\ForkliftLauncherWPF.pdb
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Release\net8.0-windows\win-x64\ForkliftLauncherWPF.genruntimeconfig.cache
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Release\net8.0-windows\win-x64\ref\ForkliftLauncherWPF.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Release\net8.0-windows\win-x64\launcher.config.json
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Release\net8.0-windows\win-x64\SENAI_São_Paulo_logo.png
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Release\net8.0-windows\win-x64\ForkliftLauncherWPF_Content.g.cs

@@ -51,26 +51,24 @@ namespace LauncherCore
         // Callback para interface visual
         private readonly ILauncherProgress _progress;
         
+        // Configuração do launcher
+        private readonly LauncherConfig _config;
+        
         /// <summary>
         /// Construtor que recebe o callback de progresso
         /// </summary>
         public LauncherService(ILauncherProgress progress)
         {
             _progress = progress;
+            _config = LauncherConfig.Load();
         }
 
 
         // ============================================
         // CONFIGURAÇÃO DO REPOSITÓRIO GITHUB
         // ============================================
-        // Dono do repositório no GitHub
-        const string OWNER = "IST-VilaMariana";
-        
-        // Nome do repositório
-        const string REPO = "Forklift_Updates";
-        
-        // URL da API do GitHub para acessar o arquivo version.json
-        const string VERSION_JSON_URL_API = $"https://api.github.com/repos/{OWNER}/{REPO}/contents/version.json?ref=main";
+        // URL da API do GitHub para acessar o arquivo version.json (agora dinâmico)
+        string VERSION_JSON_URL_API => $"https://api.github.com/repos/{_config.GitHubRepository.Owner}/{_config.GitHubRepository.RepoName}/contents/version.json?ref={_config.GitHubRepository.Branch}";
 
         // ============================================
         // CAMINHOS DE DIRETÓRIOS E ARQUIVOS
@@ -853,7 +851,7 @@ namespace LauncherCore
                 }
 
                 // Primeiro, buscar informações da release
-                string relUrl = $"https://api.github.com/repos/{OWNER}/{REPO}/releases/tags/{entry.Tag}";
+                string relUrl = $"https://api.github.com/repos/{_config.GitHubRepository.Owner}/{_config.GitHubRepository.RepoName}/releases/tags/{entry.Tag}";
                 Log($"[Download] Buscando release: {relUrl}");
                 
                 var relResp = await http.GetAsync(relUrl);

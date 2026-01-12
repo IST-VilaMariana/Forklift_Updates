@@ -13,6 +13,9 @@
 using System;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
+using System.IO;
 using LauncherCore;
 using System.Collections.ObjectModel;
 
@@ -30,6 +33,12 @@ namespace ForkliftLauncherWPF
         
         // Indica se o processo já foi iniciado (para controlar texto do botão)
         private bool _processStarted = false;
+        
+        // Controla se o console de logs está expandido
+        private bool _logsExpanded = false;
+        
+        // Configuração do launcher
+        private readonly LauncherConfig _config;
 
         /// <summary>
         /// Construtor da janela principal
@@ -39,16 +48,115 @@ namespace ForkliftLauncherWPF
         {
             InitializeComponent();
             
+            // Carrega configurações
+            _config = LauncherConfig.Load();
+            
+            // Aplica configurações à interface
+            ApplyConfiguration();
+            
             // Estado inicial da interface
             StatusText.Text = "Aguardando início...";
             ProgressBar.Value = 0;
             ProgressPercentText.Text = "0%";
             LogTextBox.Text = "Sistema pronto. Clique em INICIAR para começar.\n";
             
+            // Define estado inicial dos logs
+            _logsExpanded = _config.UI.LogsExpandedByDefault;
+            if (_logsExpanded)
+            {
+                ExpandLogs();
+            }
+            
             // Log inicial no console de debug
-            LogToTextBox("=== FORKLIFT LAUNCHER INICIADO ===");
+            LogToTextBox($"=== {_config.ApplicationName} LAUNCHER INICIADO ===");
             LogToTextBox($"Data/Hora: {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
             LogToTextBox("Aguardando comando do usuário...");
+        }
+        
+        /// <summary>
+        /// Aplica as configurações carregadas à interface
+        /// </summary>
+        private void ApplyConfiguration()
+        {
+            // Configura título da janela
+            Title = _config.UI.WindowTitle;
+            Width = _config.UI.WindowWidth;
+            Height = _config.UI.WindowHeight;
+            
+            // Configura textos
+            AppNameText.Text = _config.ApplicationName;
+            AppSubtitleText.Text = _config.ApplicationSubtitle;
+            
+            // Tenta carregar o logo
+            try
+            {
+                string logoPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, _config.CompanyLogoPath);
+                if (File.Exists(logoPath))
+                {
+                    CompanyLogo.Source = new BitmapImage(new Uri(logoPath, UriKind.Absolute));
+                    CompanyLogo.Visibility = Visibility.Visible;
+                }
+            }
+            catch
+            {
+                // Se falhar ao carregar o logo, apenas mantém invisível
+                CompanyLogo.Visibility = Visibility.Collapsed;
+            }
+        }
+        
+        /// <summary>
+        /// Handler do evento de clique no botão de expandir/colapsar logs
+        /// </summary>
+        private void ToggleLogsButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_logsExpanded)
+            {
+                CollapseLogs();
+            }
+            else
+            {
+                ExpandLogs();
+            }
+        }
+        
+        /// <summary>
+        /// Expande a área de logs com animação
+        /// </summary>
+        private void ExpandLogs()
+        {
+            _logsExpanded = true;
+            ToggleLogsIcon.Text = "▲";
+            LogArea.Visibility = Visibility.Visible;
+            
+            // Animação suave de expansão
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = 0,
+                To = 200,
+                Duration = TimeSpan.FromMilliseconds(300),
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+            };
+            LogArea.BeginAnimation(HeightProperty, animation);
+        }
+        
+        /// <summary>
+        /// Colapsa a área de logs com animação
+        /// </summary>
+        private void CollapseLogs()
+        {
+            _logsExpanded = false;
+            ToggleLogsIcon.Text = "▼";
+            
+            // Animação suave de colapso
+            DoubleAnimation animation = new DoubleAnimation
+            {
+                From = LogArea.ActualHeight,
+                To = 0,
+                Duration = TimeSpan.FromMilliseconds(300),
+                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseIn }
+            };
+            animation.Completed += (s, _) => LogArea.Visibility = Visibility.Collapsed;
+            LogArea.BeginAnimation(HeightProperty, animation);
         }
 
         /// <summary>

@@ -19,13 +19,12 @@ D:\PC\Projects\Forklift_Updates\Launcher\NewGUI\ForkliftLauncherWPF\obj\Debug\ne
 D:\PC\Projects\Forklift_Updates\Launcher\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF.pdb
 D:\PC\Projects\Forklift_Updates\Launcher\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF.genruntimeconfig.cache
 D:\PC\Projects\Forklift_Updates\Launcher\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ref\ForkliftLauncherWPF.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\launcher.config.json
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\SENAI_São_Paulo_logo.png
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.exe
-C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.deps.json
-C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.runtimeconfig.json
-C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.dll
-C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.pdb
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\MainWindow.g.cs
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\App.g.cs
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF_Content.g.cs
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF_MarkupCompile.cache
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF_MarkupCompile.lref
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\MainWindow.baml
@@ -38,5 +37,9 @@ C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWP
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF.dll
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\refint\ForkliftLauncherWPF.dll
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF.pdb
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.deps.json
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.runtimeconfig.json
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.dll
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\ForkliftLauncherWPF.pdb
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ForkliftLauncherWPF.genruntimeconfig.cache
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\obj\Debug\net8.0-windows\ref\ForkliftLauncherWPF.dll

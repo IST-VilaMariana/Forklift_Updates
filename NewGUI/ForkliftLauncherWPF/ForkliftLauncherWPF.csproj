@@ -9,14 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Copia key.txt da raiz do projeto para a pasta de saída -->
-    <None Update="..\..\key.txt">
+    <!-- Copia launcher.config.json da raiz do projeto para a pasta de saída -->
+    <Content Include="..\launcher.config.json" Link="launcher.config.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <!-- Copia version.json da raiz do projeto para a pasta de saída -->
-    <None Update="..\..\version.json">
+    </Content>
+    <!-- Copia logo da empresa (SENAI_São_Paulo_logo.png) se existir -->
+    <Content Include="..\SENAI_São_Paulo_logo.png" Link="SENAI_São_Paulo_logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    </Content>
   </ItemGroup>
 
 </Project>

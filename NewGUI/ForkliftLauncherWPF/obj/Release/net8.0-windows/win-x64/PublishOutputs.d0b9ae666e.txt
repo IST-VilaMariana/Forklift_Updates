@@ -1,4 +1,6 @@
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\ForkliftLauncherWPF.pdb
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\launcher.config.json
+C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\SENAI_São_Paulo_logo.png
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\D3DCompiler_47_cor3.dll
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\PenImc_cor3.dll
 C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\publish\PresentationNative_cor3.dll
