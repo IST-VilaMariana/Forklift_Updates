@@ -37,6 +37,10 @@ namespace ForkliftLauncherWPF
         // Controla se o console de logs está expandido
         private bool _logsExpanded = false;
         
+        // Tamanhos base da janela para cálculo de escala
+        private const double BaseWidth = 850;
+        private const double BaseHeight = 500;
+        
         // Configuração do launcher
         private readonly LauncherConfig _config;
 
@@ -71,6 +75,9 @@ namespace ForkliftLauncherWPF
             LogToTextBox($"=== {_config.ApplicationName} LAUNCHER INICIADO ===");
             LogToTextBox($"Data/Hora: {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
             LogToTextBox("Aguardando comando do usuário...");
+            
+            // Registra evento de redimensionamento para ajustar escala
+            SizeChanged += MainWindow_SizeChanged;
         }
         
         /// <summary>
@@ -101,6 +108,42 @@ namespace ForkliftLauncherWPF
             {
                 // Se falhar ao carregar o logo, apenas mantém invisível
                 CompanyLogo.Visibility = Visibility.Collapsed;
+            }
+        }
+        
+        /// <summary>
+        /// Handler para evento de redimensionamento da janela
+        /// Ajusta elementos proporcionalmente ao tamanho da janela
+        /// </summary>
+        private void MainWindow_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            // Calcula fatores de escala baseados no tamanho atual vs. tamanho base
+            double widthScale = ActualWidth / BaseWidth;
+            double heightScale = ActualHeight / BaseHeight;
+            
+            // Usa o menor fator para manter proporções
+            double scale = Math.Min(widthScale, heightScale);
+            
+            // Limita a escala entre 0.8 e 1.5 para evitar extremos
+            scale = Math.Max(0.8, Math.Min(1.5, scale));
+            
+            // Ajusta tamanhos de fonte do título
+            AppNameText.FontSize = 42 * scale;
+            AppSubtitleText.FontSize = 14 * scale;
+            
+            // Ajusta altura da barra de progresso
+            ProgressBar.Height = 30 * scale;
+            
+            // Ajusta tamanho do botão
+            StartButton.Width = 200 * scale;
+            StartButton.Height = 50 * scale;
+            StartButton.FontSize = 16 * scale;
+            
+            // Ajusta altura da área de log quando expandida
+            if (_logsExpanded && LogArea.Height > 0)
+            {
+                double logHeight = 180 * heightScale;
+                LogArea.Height = Math.Max(150, Math.Min(300, logHeight));
             }
         }
         
@@ -141,11 +184,16 @@ namespace ForkliftLauncherWPF
                 Height = MinHeight;
             }
             
+            // Calcula altura da área de log baseada na escala atual
+            double heightScale = ActualHeight / BaseHeight;
+            double logHeight = 180 * heightScale;
+            logHeight = Math.Max(150, Math.Min(300, logHeight));
+            
             // Animação suave de expansão - altura ajustada para melhor visualização
             DoubleAnimation animation = new DoubleAnimation
             {
                 From = 0,
-                To = 180,
+                To = logHeight,
                 Duration = TimeSpan.FromMilliseconds(300),
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
