@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LauncherWPF")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c21a97e2c18aff173b795825699708edd896a1f3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9cc128b4d1988f5cfe634942962e9216c885bb7")]
 [assembly: System.Reflection.AssemblyProductAttribute("LauncherWPF")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LauncherWPF")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
