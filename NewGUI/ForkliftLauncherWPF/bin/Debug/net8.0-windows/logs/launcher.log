@@ -85,3 +85,571 @@
 [2026-01-12 15:21:19.041] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
 [2026-01-12 15:21:19.042] [REMOTE]   Verifique sua conexão com a internet
 [2026-01-12 15:21:19.043] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:43.245] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:43.249] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:43.251] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:43.253] 
+[2026-01-12 16:08:43.254] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:43.255] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:43.275] 
+[2026-01-12 16:08:43.276] [INIT] Informações do sistema:
+[2026-01-12 16:08:43.277] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:43.280] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:43.281] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:43.282] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:43.283] 
+[2026-01-12 16:08:43.284] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:43.285] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:43.287] 
+[2026-01-12 16:08:43.289] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:43.292] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:43.293] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:43.295] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:43.297] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:43.298] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:43.299] 
+[2026-01-12 16:08:43.300] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:43.302] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:43.316] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 1,
+  "LastAccess": "2026-01-12 15:21:18"
+}
+[2026-01-12 16:08:43.321] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=1
+[2026-01-12 16:08:43.323] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:43.324] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:43.325] [LOCAL] Total de acessos anteriores: 1
+[2026-01-12 16:08:43.326] [LOCAL] Último acesso: 2026-01-12 15:21:18
+[2026-01-12 16:08:43.327] [LOCAL] Incrementando contador para: 2
+[2026-01-12 16:08:43.328] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:43.329] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:43.331] [SaveLocalState] Dados:
+[2026-01-12 16:08:43.332] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:43.333] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:43.334] [SaveLocalState]   AccessCount: 2
+[2026-01-12 16:08:43.334] [SaveLocalState]   LastAccess: 2026-01-12 16:08:43
+[2026-01-12 16:08:43.338] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 2,
+  "LastAccess": "2026-01-12 16:08:43"
+}
+[2026-01-12 16:08:43.341] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:43.344] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:43.363] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 2,
+  "LastAccess": "2026-01-12 16:08:43"
+}
+[2026-01-12 16:08:43.364] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:43.366] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:43.368] 
+[2026-01-12 16:08:43.369] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:43.375] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:43.377] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:43.389] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:43.391] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:43.705] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:43.711] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:43.718] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:43.721] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:43.724] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:45.068] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:45.070] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:45.071] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:45.072] 
+[2026-01-12 16:08:45.073] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:45.074] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:45.076] 
+[2026-01-12 16:08:45.077] [INIT] Informações do sistema:
+[2026-01-12 16:08:45.078] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:45.079] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:45.080] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:45.081] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:45.082] 
+[2026-01-12 16:08:45.083] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:45.084] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:45.086] 
+[2026-01-12 16:08:45.088] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:45.089] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:45.090] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:45.092] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:45.095] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:45.096] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:45.097] 
+[2026-01-12 16:08:45.097] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:45.099] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:45.100] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 2,
+  "LastAccess": "2026-01-12 16:08:43"
+}
+[2026-01-12 16:08:45.101] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=2
+[2026-01-12 16:08:45.103] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:45.104] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:45.105] [LOCAL] Total de acessos anteriores: 2
+[2026-01-12 16:08:45.105] [LOCAL] Último acesso: 2026-01-12 16:08:43
+[2026-01-12 16:08:45.106] [LOCAL] Incrementando contador para: 3
+[2026-01-12 16:08:45.107] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:45.108] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:45.109] [SaveLocalState] Dados:
+[2026-01-12 16:08:45.109] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:45.110] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:45.111] [SaveLocalState]   AccessCount: 3
+[2026-01-12 16:08:45.112] [SaveLocalState]   LastAccess: 2026-01-12 16:08:45
+[2026-01-12 16:08:45.114] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 3,
+  "LastAccess": "2026-01-12 16:08:45"
+}
+[2026-01-12 16:08:45.117] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:45.119] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:45.138] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 3,
+  "LastAccess": "2026-01-12 16:08:45"
+}
+[2026-01-12 16:08:45.140] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:45.141] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:45.143] 
+[2026-01-12 16:08:45.144] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:45.146] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:45.147] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:45.148] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:45.148] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:45.204] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:45.209] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:45.212] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:45.213] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:45.214] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:45.938] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:45.939] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:45.941] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:45.942] 
+[2026-01-12 16:08:45.943] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:45.944] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:45.945] 
+[2026-01-12 16:08:45.946] [INIT] Informações do sistema:
+[2026-01-12 16:08:45.947] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:45.948] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:45.949] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:45.949] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:45.950] 
+[2026-01-12 16:08:45.951] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:45.952] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:45.954] 
+[2026-01-12 16:08:45.955] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:45.957] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:45.958] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:45.960] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:45.962] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:45.963] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:45.964] 
+[2026-01-12 16:08:45.964] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:45.966] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:45.968] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 3,
+  "LastAccess": "2026-01-12 16:08:45"
+}
+[2026-01-12 16:08:45.968] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=3
+[2026-01-12 16:08:45.970] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:45.971] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:45.972] [LOCAL] Total de acessos anteriores: 3
+[2026-01-12 16:08:45.973] [LOCAL] Último acesso: 2026-01-12 16:08:45
+[2026-01-12 16:08:45.974] [LOCAL] Incrementando contador para: 4
+[2026-01-12 16:08:45.974] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:45.975] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:45.976] [SaveLocalState] Dados:
+[2026-01-12 16:08:45.977] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:45.977] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:45.978] [SaveLocalState]   AccessCount: 4
+[2026-01-12 16:08:45.979] [SaveLocalState]   LastAccess: 2026-01-12 16:08:45
+[2026-01-12 16:08:45.979] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 4,
+  "LastAccess": "2026-01-12 16:08:45"
+}
+[2026-01-12 16:08:45.982] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:45.984] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:46.000] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 4,
+  "LastAccess": "2026-01-12 16:08:45"
+}
+[2026-01-12 16:08:46.001] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:46.002] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:46.004] 
+[2026-01-12 16:08:46.005] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:46.007] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:46.008] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:46.009] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:46.009] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:46.067] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:46.069] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:46.072] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:46.074] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:46.075] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:46.442] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:46.443] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:46.445] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:46.446] 
+[2026-01-12 16:08:46.447] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:46.447] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:46.449] 
+[2026-01-12 16:08:46.450] [INIT] Informações do sistema:
+[2026-01-12 16:08:46.451] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:46.452] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:46.452] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:46.453] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:46.454] 
+[2026-01-12 16:08:46.454] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:46.455] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:46.457] 
+[2026-01-12 16:08:46.458] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:46.460] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:46.461] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:46.462] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:46.464] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:46.465] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:46.465] 
+[2026-01-12 16:08:46.466] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:46.468] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:46.469] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 4,
+  "LastAccess": "2026-01-12 16:08:45"
+}
+[2026-01-12 16:08:46.469] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=4
+[2026-01-12 16:08:46.470] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:46.471] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:46.472] [LOCAL] Total de acessos anteriores: 4
+[2026-01-12 16:08:46.472] [LOCAL] Último acesso: 2026-01-12 16:08:45
+[2026-01-12 16:08:46.473] [LOCAL] Incrementando contador para: 5
+[2026-01-12 16:08:46.473] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:46.474] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:46.475] [SaveLocalState] Dados:
+[2026-01-12 16:08:46.476] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:46.476] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:46.477] [SaveLocalState]   AccessCount: 5
+[2026-01-12 16:08:46.478] [SaveLocalState]   LastAccess: 2026-01-12 16:08:46
+[2026-01-12 16:08:46.478] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 5,
+  "LastAccess": "2026-01-12 16:08:46"
+}
+[2026-01-12 16:08:46.481] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:46.483] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:46.497] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 5,
+  "LastAccess": "2026-01-12 16:08:46"
+}
+[2026-01-12 16:08:46.498] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:46.500] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:46.501] 
+[2026-01-12 16:08:46.502] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:46.504] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:46.504] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:46.505] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:46.506] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:46.701] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:46.707] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:46.712] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:46.716] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:46.719] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:46.931] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:46.932] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:46.934] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:46.935] 
+[2026-01-12 16:08:46.936] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:46.936] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:46.938] 
+[2026-01-12 16:08:46.939] [INIT] Informações do sistema:
+[2026-01-12 16:08:46.940] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:46.940] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:46.941] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:46.942] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:46.942] 
+[2026-01-12 16:08:46.943] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:46.944] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:46.945] 
+[2026-01-12 16:08:46.947] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:46.948] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:46.949] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:46.950] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:46.951] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:46.952] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:46.953] 
+[2026-01-12 16:08:46.953] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:46.955] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:46.956] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 5,
+  "LastAccess": "2026-01-12 16:08:46"
+}
+[2026-01-12 16:08:46.957] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=5
+[2026-01-12 16:08:46.958] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:46.959] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:46.960] [LOCAL] Total de acessos anteriores: 5
+[2026-01-12 16:08:46.960] [LOCAL] Último acesso: 2026-01-12 16:08:46
+[2026-01-12 16:08:46.961] [LOCAL] Incrementando contador para: 6
+[2026-01-12 16:08:46.961] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:46.962] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:46.963] [SaveLocalState] Dados:
+[2026-01-12 16:08:46.964] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:46.965] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:46.965] [SaveLocalState]   AccessCount: 6
+[2026-01-12 16:08:46.966] [SaveLocalState]   LastAccess: 2026-01-12 16:08:46
+[2026-01-12 16:08:46.967] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 6,
+  "LastAccess": "2026-01-12 16:08:46"
+}
+[2026-01-12 16:08:46.970] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:46.971] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:46.987] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 6,
+  "LastAccess": "2026-01-12 16:08:46"
+}
+[2026-01-12 16:08:46.989] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:46.990] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:46.991] 
+[2026-01-12 16:08:46.993] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:46.994] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:46.995] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:46.995] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:46.996] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:47.058] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:47.060] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:47.062] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:47.063] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:47.065] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:47.201] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:47.202] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:47.203] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:47.205] 
+[2026-01-12 16:08:47.206] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:47.206] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:47.208] 
+[2026-01-12 16:08:47.209] [INIT] Informações do sistema:
+[2026-01-12 16:08:47.210] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:47.211] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:47.212] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:47.213] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:47.213] 
+[2026-01-12 16:08:47.214] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:47.215] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:47.217] 
+[2026-01-12 16:08:47.218] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:47.219] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:47.220] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:47.222] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:47.223] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:47.224] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:47.225] 
+[2026-01-12 16:08:47.225] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:47.227] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:47.228] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 6,
+  "LastAccess": "2026-01-12 16:08:46"
+}
+[2026-01-12 16:08:47.228] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=6
+[2026-01-12 16:08:47.231] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:47.232] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:47.233] [LOCAL] Total de acessos anteriores: 6
+[2026-01-12 16:08:47.233] [LOCAL] Último acesso: 2026-01-12 16:08:46
+[2026-01-12 16:08:47.234] [LOCAL] Incrementando contador para: 7
+[2026-01-12 16:08:47.234] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:47.235] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:47.236] [SaveLocalState] Dados:
+[2026-01-12 16:08:47.237] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:47.237] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:47.238] [SaveLocalState]   AccessCount: 7
+[2026-01-12 16:08:47.239] [SaveLocalState]   LastAccess: 2026-01-12 16:08:47
+[2026-01-12 16:08:47.239] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 7,
+  "LastAccess": "2026-01-12 16:08:47"
+}
+[2026-01-12 16:08:47.242] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:47.243] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:47.258] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 7,
+  "LastAccess": "2026-01-12 16:08:47"
+}
+[2026-01-12 16:08:47.260] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:47.261] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:47.262] 
+[2026-01-12 16:08:47.263] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:47.264] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:47.265] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:47.266] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:47.267] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:47.346] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:47.351] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:47.354] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:47.357] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:47.359] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:47.521] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:47.523] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:47.524] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:47.525] 
+[2026-01-12 16:08:47.526] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:47.527] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:47.528] 
+[2026-01-12 16:08:47.530] [INIT] Informações do sistema:
+[2026-01-12 16:08:47.530] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:47.531] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:47.532] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:47.532] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:47.533] 
+[2026-01-12 16:08:47.534] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:47.535] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:47.536] 
+[2026-01-12 16:08:47.537] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:47.539] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:47.540] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:47.541] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:47.542] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:47.543] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:47.544] 
+[2026-01-12 16:08:47.545] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:47.546] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:47.547] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 7,
+  "LastAccess": "2026-01-12 16:08:47"
+}
+[2026-01-12 16:08:47.547] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=7
+[2026-01-12 16:08:47.548] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:47.549] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:47.550] [LOCAL] Total de acessos anteriores: 7
+[2026-01-12 16:08:47.551] [LOCAL] Último acesso: 2026-01-12 16:08:47
+[2026-01-12 16:08:47.552] [LOCAL] Incrementando contador para: 8
+[2026-01-12 16:08:47.553] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:47.554] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:47.555] [SaveLocalState] Dados:
+[2026-01-12 16:08:47.556] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:47.557] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:47.558] [SaveLocalState]   AccessCount: 8
+[2026-01-12 16:08:47.558] [SaveLocalState]   LastAccess: 2026-01-12 16:08:47
+[2026-01-12 16:08:47.559] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 8,
+  "LastAccess": "2026-01-12 16:08:47"
+}
+[2026-01-12 16:08:47.562] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:47.564] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:47.579] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 8,
+  "LastAccess": "2026-01-12 16:08:47"
+}
+[2026-01-12 16:08:47.580] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:47.581] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:47.583] 
+[2026-01-12 16:08:47.584] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:47.586] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:47.587] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:47.587] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:47.588] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:47.650] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:47.655] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:47.659] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:47.661] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:47.662] [REMOTE]   Verifique se o token está válido
+[2026-01-12 16:08:50.353] ╔════════════════════════════════════════╗
+[2026-01-12 16:08:50.355] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-12 16:08:50.356] ╚════════════════════════════════════════╝
+[2026-01-12 16:08:50.358] 
+[2026-01-12 16:08:50.359] [INIT] Criando estrutura de diretórios...
+[2026-01-12 16:08:50.359] [INIT] ✓ Diretórios criados/verificados
+[2026-01-12 16:08:50.361] 
+[2026-01-12 16:08:50.362] [INIT] Informações do sistema:
+[2026-01-12 16:08:50.363] [INIT] - BaseDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\
+[2026-01-12 16:08:50.364] [INIT] - BuildDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\build
+[2026-01-12 16:08:50.364] [INIT] - TempDir: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\temp
+[2026-01-12 16:08:50.365] [INIT] - LocalStatePath: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:50.365] 
+[2026-01-12 16:08:50.366] [INIT] Testando permissões de escrita...
+[2026-01-12 16:08:50.368] [INIT] ✓ Permissões de escrita: OK
+[2026-01-12 16:08:50.369] 
+[2026-01-12 16:08:50.371] [AUTH] Verificando autenticação...
+[2026-01-12 16:08:50.372] [GetToken] Procurando token em: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\key.txt
+[2026-01-12 16:08:50.373] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-12 16:08:50.374] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-12 16:08:50.375] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-12 16:08:50.376] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-12 16:08:50.377] 
+[2026-01-12 16:08:50.377] [LOCAL] Lendo estado local (local.json)...
+[2026-01-12 16:08:50.378] [LoadLocalState] Lendo arquivo: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:50.379] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 8,
+  "LastAccess": "2026-01-12 16:08:47"
+}
+[2026-01-12 16:08:50.380] [LoadLocalState] ✓ LauncherVersion=0.0.0, SimulatorVersion=0.0.0, AccessCount=8
+[2026-01-12 16:08:50.381] [LOCAL] Versão do Launcher instalada: 0.0.0
+[2026-01-12 16:08:50.382] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-12 16:08:50.383] [LOCAL] Total de acessos anteriores: 8
+[2026-01-12 16:08:50.383] [LOCAL] Último acesso: 2026-01-12 16:08:47
+[2026-01-12 16:08:50.384] [LOCAL] Incrementando contador para: 9
+[2026-01-12 16:08:50.384] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-12 16:08:50.385] [SaveLocalState] Arquivo destino: C:\Users\SN1091065\Documents\Projetos\Forklift_Updates\NewGUI\ForkliftLauncherWPF\bin\Debug\net8.0-windows\local.json
+[2026-01-12 16:08:50.386] [SaveLocalState] Dados:
+[2026-01-12 16:08:50.387] [SaveLocalState]   LauncherVersion: 0.0.0
+[2026-01-12 16:08:50.387] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-12 16:08:50.388] [SaveLocalState]   AccessCount: 9
+[2026-01-12 16:08:50.388] [SaveLocalState]   LastAccess: 2026-01-12 16:08:50
+[2026-01-12 16:08:50.389] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 9,
+  "LastAccess": "2026-01-12 16:08:50"
+}
+[2026-01-12 16:08:50.392] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-12 16:08:50.393] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-12 16:08:50.409] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "0.0.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 9,
+  "LastAccess": "2026-01-12 16:08:50"
+}
+[2026-01-12 16:08:50.411] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-12 16:08:50.412] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-12 16:08:50.413] 
+[2026-01-12 16:08:50.414] [REMOTE] Conectando ao GitHub...
+[2026-01-12 16:08:50.415] [FetchRemote] Conectando à API do GitHub...
+[2026-01-12 16:08:50.416] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-12 16:08:50.417] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-12 16:08:50.417] [FetchRemote] Enviando requisição...
+[2026-01-12 16:08:50.479] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-12 16:08:50.481] [FetchRemote] Razão: Not Found
+[2026-01-12 16:08:50.483] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-12 16:08:50.484] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-12 16:08:50.486] [REMOTE]   Verifique se o token está válido

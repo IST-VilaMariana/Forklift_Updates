@@ -128,11 +128,24 @@ namespace ForkliftLauncherWPF
             ToggleLogsIcon.Text = "▲";
             LogArea.Visibility = Visibility.Visible;
             
-            // Animação suave de expansão
+            // Ajusta borda e cantos do cabeçalho para conectar com a área de log
+            LogHeader.BorderThickness = new Thickness(2, 2, 2, 0);
+            LogHeader.CornerRadius = new CornerRadius(3, 3, 0, 0);
+            
+            // Ajusta altura mínima da janela para acomodar os logs expandidos
+            MinHeight = 650;
+            
+            // Se a janela atual for menor que o mínimo, ajusta
+            if (ActualHeight < MinHeight)
+            {
+                Height = MinHeight;
+            }
+            
+            // Animação suave de expansão - altura ajustada para melhor visualização
             DoubleAnimation animation = new DoubleAnimation
             {
                 From = 0,
-                To = 200,
+                To = 180,
                 Duration = TimeSpan.FromMilliseconds(300),
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };
@@ -146,6 +159,19 @@ namespace ForkliftLauncherWPF
         {
             _logsExpanded = false;
             ToggleLogsIcon.Text = "▼";
+            
+            // Restaura borda e cantos completos do cabeçalho quando colapsa
+            LogHeader.BorderThickness = new Thickness(2);
+            LogHeader.CornerRadius = new CornerRadius(3);
+            
+            // Restaura altura mínima da janela para o tamanho colapsado
+            MinHeight = 450;
+            
+            // Ajusta a altura da janela se estiver muito grande para o conteúdo colapsado
+            if (ActualHeight > 550)
+            {
+                Height = 500;
+            }
             
             // Animação suave de colapso
             DoubleAnimation animation = new DoubleAnimation

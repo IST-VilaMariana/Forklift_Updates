@@ -17,10 +17,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ForkliftLauncherWPF"
         mc:Ignorable="d"
-        Title="Forklift Launcher" Height="600" Width="800" 
-        ResizeMode="NoResize" 
+        Title="Forklift Launcher" Height="500" Width="850" 
+        MinWidth="700" MinHeight="450"
         WindowStartupLocation="CenterScreen"
         Background="#1a1a1a">
+    
+    <!-- Customização da barra de título do Windows -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="32"
+                      ResizeBorderThickness="5"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="True"/>
+    </WindowChrome.WindowChrome>
     
     <!-- 
         ESTILOS GLOBAIS DA JANELA
@@ -129,18 +138,37 @@
         <!-- Definição de linhas para organização vertical -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/> <!-- Cabeçalho com título e logo -->
+            <RowDefinition Height="*" MinHeight="10"/> <!-- Espaçador flexível 1 -->
             <RowDefinition Height="Auto"/> <!-- Status atual -->
+            <RowDefinition Height="*" MinHeight="8"/> <!-- Espaçador flexível 2 -->
             <RowDefinition Height="Auto"/> <!-- Barra de progresso -->
+            <RowDefinition Height="*" MinHeight="8"/> <!-- Espaçador flexível 3 -->
             <RowDefinition Height="Auto"/> <!-- Controle de log (botão expandir/colapsar) -->
             <RowDefinition Height="Auto"/> <!-- Área de log (expansível) -->
+            <RowDefinition Height="*" MinHeight="8"/> <!-- Espaçador flexível 4 -->
             <RowDefinition Height="Auto"/> <!-- Botão de ação -->
         </Grid.RowDefinitions>
+        
+        <!-- Barra de título customizada com cor vermelha -->
+        <Border Height="32" 
+                VerticalAlignment="Top"
+                Background="#cc0000"
+                Panel.ZIndex="1">
+            <Grid>
+                <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=Title}"
+                           Foreground="White"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="10,0,0,0"/>
+            </Grid>
+        </Border>
         
         <!-- 
             CABEÇALHO - TÍTULO DA APLICAÇÃO E LOGO
             Grid.Row="0" - Primeira linha
         -->
-        <Grid Grid.Row="0" Margin="0,20,0,10">
+        <Grid Grid.Row="0" Margin="10,52,10,10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/> <!-- Logo -->
                 <ColumnDefinition Width="*"/>    <!-- Título -->
@@ -150,9 +178,9 @@
             <!-- Logo da empresa (esquerda) -->
             <Image x:Name="CompanyLogo" 
                    Grid.Column="0"
-                   Height="80" 
-                   Width="80"
-                   Margin="20,0,10,0"
+                   MaxHeight="150" 
+                   MaxWidth="150"
+                   Margin="20,0,15,0"
                    VerticalAlignment="Center"
                    Stretch="Uniform"
                    Source="company_logo.png"
@@ -193,21 +221,23 @@
         <Rectangle Grid.Row="0" 
                    Height="2" 
                    Fill="#cc0000" 
-                   Margin="50,0,50,0" 
+                   Margin="30,0,30,5" 
                    VerticalAlignment="Bottom"
                    Opacity="0.5"/>
         
         <!-- 
             STATUS ATUAL
-            Grid.Row="1" - Segunda linha
+            Grid.Row="2" - Terceira linha
             Exibe a mensagem de status da operação em andamento
         -->
-        <Border Grid.Row="1" 
+        <Border Grid.Row="2" 
                 Background="#0d0d0d" 
                 BorderBrush="#cc0000" 
                 BorderThickness="1" 
-                Margin="20,20,20,10" 
-                Padding="15"
+                Margin="20,10,20,8" 
+                Padding="12"
+                MaxWidth="1200"
+                HorizontalAlignment="Stretch"
                 CornerRadius="3">
             <StackPanel>
                 <!-- Label "Status:" -->
@@ -228,10 +258,10 @@
         
         <!-- 
             BARRA DE PROGRESSO
-            Grid.Row="2" - Terceira linha
+            Grid.Row="4" - Quinta linha
             Mostra visualmente o progresso da operação (0-100%) com cantos arredondados
         -->
-        <StackPanel Grid.Row="2" Margin="20,10,20,10">
+        <StackPanel Grid.Row="4" Margin="20,8,20,8" MaxWidth="1200" HorizontalAlignment="Stretch">
             <!-- Container da barra com informação de percentual -->
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -269,15 +299,18 @@
         
         <!-- 
             CONTROLE DE EXPANSÃO DOS LOGS
-            Grid.Row="3" - Quarta linha
+            Grid.Row="6" - Sétima linha
             Botão para mostrar/ocultar a área de logs
         -->
-        <Border Grid.Row="3" 
+        <Border x:Name="LogHeader"
+                Grid.Row="6" 
                 Background="#0d0d0d" 
                 BorderBrush="#cc0000" 
-                BorderThickness="2,2,2,0" 
-                Margin="20,10,20,0" 
-                CornerRadius="3,3,0,0">
+                BorderThickness="2" 
+                Margin="20,8,20,0" 
+                MaxWidth="1200"
+                HorizontalAlignment="Stretch"
+                CornerRadius="3">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -314,15 +347,17 @@
         
         <!-- 
             ÁREA DE LOG (EXPANSÍVEL)
-            Grid.Row="4" - Quinta linha
+            Grid.Row="7" - Oitava linha
             Exibe todas as mensagens de log em tempo real
         -->
         <Border x:Name="LogArea"
-                Grid.Row="4" 
+                Grid.Row="7" 
                 Background="#0d0d0d" 
                 BorderBrush="#cc0000" 
                 BorderThickness="2,0,2,2" 
-                Margin="20,0,20,10" 
+                Margin="20,0,20,8" 
+                MaxWidth="1200"
+                HorizontalAlignment="Stretch"
                 CornerRadius="0,0,3,3"
                 Height="0"
                 Visibility="Collapsed">
@@ -342,10 +377,10 @@
         
         <!-- 
             BOTÃO DE AÇÃO PRINCIPAL
-            Grid.Row="5" - Sexta linha (rodapé)
+            Grid.Row="9" - Décima linha (rodapé)
             Botão que muda de "Iniciar" para "Prosseguir" conforme o estado
         -->
-        <StackPanel Grid.Row="5" Margin="0,10,0,30" HorizontalAlignment="Center">
+        <StackPanel Grid.Row="9" Margin="0,8,0,20" HorizontalAlignment="Center">
             <Button x:Name="StartButton" 
                     Content="INICIAR" 
                     Style="{StaticResource ModernButton}" 

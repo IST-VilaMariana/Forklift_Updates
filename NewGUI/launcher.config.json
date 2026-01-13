@@ -22,7 +22,7 @@
   "UI": {
     "WindowTitle": "Forklift Launcher",
     "WindowWidth": 800,
-    "WindowHeight": 600,
+    "WindowHeight": 450,
     "ShowLogoLeft": true,
     "LogsExpandedByDefault": false
   }
