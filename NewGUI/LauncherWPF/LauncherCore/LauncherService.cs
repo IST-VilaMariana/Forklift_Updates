@@ -414,6 +414,48 @@ namespace LauncherCore
                 await UpdateSimulator(remote, local, token);
 
                 // ========================================
+                // FASE 6.5: VERIFICAÇÃO FINAL DO LOCAL.JSON
+                // ========================================
+                Log("");
+                Log("[VERIFY] Verificando sincronização do local.json...");
+                
+                // Recarregar o estado local do disco para verificar se foi salvo corretamente
+                var verifyLocal = LoadLocalState();
+                
+                bool needsUpdate = false;
+                
+                if (verifyLocal.SimulatorVersion != remote.Simulator.Version)
+                {
+                    Log($"[VERIFY] ⚠ DETECTADA INCONSISTÊNCIA na versão do Simulador!");
+                    Log($"[VERIFY]   Esperado: {remote.Simulator.Version}");
+                    Log($"[VERIFY]   No arquivo: {verifyLocal.SimulatorVersion}");
+                    Log($"[VERIFY]   Corrigindo...");
+                    verifyLocal.SimulatorVersion = remote.Simulator.Version;
+                    needsUpdate = true;
+                }
+                
+                if (verifyLocal.LauncherVersion != remote.Launcher.Version)
+                {
+                    Log($"[VERIFY] ⚠ DETECTADA INCONSISTÊNCIA na versão do Launcher!");
+                    Log($"[VERIFY]   Esperado: {remote.Launcher.Version}");
+                    Log($"[VERIFY]   No arquivo: {verifyLocal.LauncherVersion}");
+                    Log($"[VERIFY]   Corrigindo...");
+                    verifyLocal.LauncherVersion = remote.Launcher.Version;
+                    needsUpdate = true;
+                }
+                
+                if (needsUpdate)
+                {
+                    Log($"[VERIFY] Salvando correções no local.json...");
+                    SaveLocalState(verifyLocal);
+                    Log($"[VERIFY] ✓ Correções aplicadas com sucesso!");
+                }
+                else
+                {
+                    Log($"[VERIFY] ✓ local.json está sincronizado corretamente");
+                }
+
+                // ========================================
                 // FASE 7: INICIAR SIMULADOR
                 // ========================================
                 Log("");
@@ -1023,6 +1065,8 @@ namespace LauncherCore
         async Task UpdateSimulator(RemoteVersions remote, LocalState local, string? token)
         {
             Log($"[UPDATE-SIMULATOR] Verificando necessidade de atualização...");
+            Log($"[UPDATE-SIMULATOR] Versão Local: {local.SimulatorVersion}");
+            Log($"[UPDATE-SIMULATOR] Versão Remota: {remote.Simulator.Version}");
             
             if (IsNewerVersion(remote.Simulator.Version, local.SimulatorVersion))
             {
@@ -1106,10 +1150,70 @@ namespace LauncherCore
                     RestorePreferencesFromBackup(prefsBackup);
 
                     // Atualizar controle de versão
-                    Log($"[UPDATE-SIMULATOR] Atualizando local.json...");
+                    Log($"[UPDATE-SIMULATOR] ═════════════════════════════════════");
+                    Log($"[UPDATE-SIMULATOR] ATUALIZANDO CONTROLE DE VERSÃO");
+                    Log($"[UPDATE-SIMULATOR] ═════════════════════════════════════");
+                    Log($"[UPDATE-SIMULATOR] Versão ANTIGA no local.json: {local.SimulatorVersion}");
+                    Log($"[UPDATE-SIMULATOR] Versão NOVA a ser salva: {remote.Simulator.Version}");
+                    
                     local.SimulatorVersion = remote.Simulator.Version;
+                    local.LastAccess = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    
+                    Log($"[UPDATE-SIMULATOR] Salvando no arquivo: {LocalStatePath}");
                     SaveLocalState(local);
-                    Log($"[UPDATE-SIMULATOR] ✓ Versão atualizada para {local.SimulatorVersion}");
+                    
+                    // Aguardar e verificar se foi salvo corretamente
+                    System.Threading.Thread.Sleep(500);
+                    Log($"[UPDATE-SIMULATOR] Verificando se foi salvo corretamente...");
+                    
+                    try
+                    {
+                        if (File.Exists(LocalStatePath))
+                        {
+                            var verifyJson = File.ReadAllText(LocalStatePath);
+                            var verifyState = JsonSerializer.Deserialize<LocalState>(verifyJson);
+                            
+                            if (verifyState?.SimulatorVersion == remote.Simulator.Version)
+                            {
+                                Log($"[UPDATE-SIMULATOR] ✓ CONFIRMADO: SimulatorVersion salvo corretamente no local.json!");
+                                Log($"[UPDATE-SIMULATOR]   Versão confirmada: {verifyState.SimulatorVersion}");
+                            }
+                            else
+                            {
+                                Log($"[UPDATE-SIMULATOR] ✗ ERRO: Versão no arquivo não corresponde!");
+                                Log($"[UPDATE-SIMULATOR]   Esperado: {remote.Simulator.Version}");
+                                Log($"[UPDATE-SIMULATOR]   No arquivo: {verifyState?.SimulatorVersion}");
+                                Log($"[UPDATE-SIMULATOR]   Tentando salvar novamente...");
+                                
+                                // Tentar salvar novamente
+                                local.SimulatorVersion = remote.Simulator.Version;
+                                SaveLocalState(local);
+                                System.Threading.Thread.Sleep(200);
+                                
+                                // Verificar novamente
+                                var reVerifyJson = File.ReadAllText(LocalStatePath);
+                                var reVerifyState = JsonSerializer.Deserialize<LocalState>(reVerifyJson);
+                                
+                                if (reVerifyState?.SimulatorVersion == remote.Simulator.Version)
+                                {
+                                    Log($"[UPDATE-SIMULATOR] ✓ Segunda tentativa: Salvo com sucesso!");
+                                }
+                                else
+                                {
+                                    Log($"[UPDATE-SIMULATOR] ✗ FALHA CRÍTICA: Não foi possível salvar a versão!");
+                                }
+                            }
+                        }
+                        else
+                        {
+                            Log($"[UPDATE-SIMULATOR] ✗ ERRO CRÍTICO: local.json não existe após SaveLocalState!");
+                        }
+                    }
+                    catch (Exception exVerify)
+                    {
+                        Log($"[UPDATE-SIMULATOR] ⚠ Erro ao verificar salvamento: {exVerify.Message}");
+                    }
+                    
                     Log($"[UPDATE-SIMULATOR] ✓ Atualização do simulador concluída com sucesso!");
                 }
                 catch (Exception ex)
@@ -1125,6 +1229,56 @@ namespace LauncherCore
             else
             {
                 Log($"[UPDATE-SIMULATOR] ✓ Simulador já está na versão mais recente ({local.SimulatorVersion})");
+                
+                // Verificar se o arquivo realmente existe e está correto
+                Log($"[UPDATE-SIMULATOR] Verificando se a versão no local.json está correta...");
+                
+                try
+                {
+                    if (File.Exists(LocalStatePath))
+                    {
+                        var verifyJson = File.ReadAllText(LocalStatePath);
+                        var verifyState = JsonSerializer.Deserialize<LocalState>(verifyJson);
+                        
+                        if (verifyState?.SimulatorVersion != remote.Simulator.Version)
+                        {
+                            Log($"[UPDATE-SIMULATOR] ⚠ INCONSISTÊNCIA DETECTADA!");
+                            Log($"[UPDATE-SIMULATOR]   Esperado no local.json: {remote.Simulator.Version}");
+                            Log($"[UPDATE-SIMULATOR]   Encontrado no local.json: {verifyState?.SimulatorVersion}");
+                            Log($"[UPDATE-SIMULATOR]   Corrigindo local.json...");
+                            
+                            local.SimulatorVersion = remote.Simulator.Version;
+                            SaveLocalState(local);
+                            
+                            System.Threading.Thread.Sleep(200);
+                            var reCheck = File.ReadAllText(LocalStatePath);
+                            var reCheckState = JsonSerializer.Deserialize<LocalState>(reCheck);
+                            
+                            if (reCheckState?.SimulatorVersion == remote.Simulator.Version)
+                            {
+                                Log($"[UPDATE-SIMULATOR] ✓ Correção aplicada com sucesso!");
+                            }
+                            else
+                            {
+                                Log($"[UPDATE-SIMULATOR] ✗ Falha ao corrigir o local.json");
+                            }
+                        }
+                        else
+                        {
+                            Log($"[UPDATE-SIMULATOR] ✓ Versão no local.json está correta");
+                        }
+                    }
+                    else
+                    {
+                        Log($"[UPDATE-SIMULATOR] ⚠ local.json não existe! Criando...");
+                        local.SimulatorVersion = remote.Simulator.Version;
+                        SaveLocalState(local);
+                    }
+                }
+                catch (Exception exCheck)
+                {
+                    Log($"[UPDATE-SIMULATOR] ⚠ Erro ao verificar local.json: {exCheck.Message}");
+                }
             }
         }
 

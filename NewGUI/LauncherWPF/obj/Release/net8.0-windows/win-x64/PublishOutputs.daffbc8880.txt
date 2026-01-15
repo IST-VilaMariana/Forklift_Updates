@@ -1,0 +1,9 @@
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\LauncherWPF.pdb
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\launcher.config.json
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\SENAI_São_Paulo_logo.png
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\D3DCompiler_47_cor3.dll
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\PenImc_cor3.dll
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\PresentationNative_cor3.dll
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\vcruntime140_cor3.dll
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\wpfgfx_cor3.dll
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\LauncherWPF.exe
