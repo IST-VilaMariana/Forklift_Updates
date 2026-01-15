@@ -1,9 +1,9 @@
 {
   "launcher": {
-    "version": "2.0.0",
-    "asset": "Launcher-2.0.0.zip",
-    "sha256": "8c25505410ad745557ee6a4c20321218644dfbbda3305568b05449fe3403ca99",
-    "tag": "v2.0.0"
+    "version": "2.1.0",
+    "asset": "Launcher-2.1.0.zip",
+    "sha256": "48e93d40e4e86382a7c4e2423ee7be0a6540679954dab21eeb13c7d5f1eab10d",
+    "tag": "v2.1.0"
   },
   "simulator": {
    "version": "1.0.0",
