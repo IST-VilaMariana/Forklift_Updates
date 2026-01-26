@@ -213,7 +213,57 @@ namespace LauncherCore
                     Log("[REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub");
                     Log("[REMOTE]   Verifique sua conexão com a internet");
                     Log("[REMOTE]   Verifique se o token está válido");
-                    ReportStatus("Erro ao conectar no GitHub", 20);
+                    
+                    // ========================================
+                    // MODO OFFLINE: Tentar usar versão local
+                    // ========================================
+                    Log("");
+                    Log("[OFFLINE] ╔════════════════════════════════════════╗");
+                    Log("[OFFLINE] ║    MODO OFFLINE ATIVADO              ║");
+                    Log("[OFFLINE] ╚════════════════════════════════════════╝");
+                    Log("[OFFLINE] Sem conexão com o GitHub");
+                    Log("[OFFLINE] Verificando se existe versão local instalada...");
+                    ReportStatus("Modo offline: Verificando versão local...", 30);
+                    
+                    // Verificar se existe uma versão local do simulador
+                    if (Directory.Exists(BuildDir))
+                    {
+                        Log($"[OFFLINE] ✓ Pasta build encontrada: {BuildDir}");
+                        
+                        string? simExe = FindSimulatorExe(BuildDir);
+                        
+                        if (!string.IsNullOrEmpty(simExe))
+                        {
+                            Log($"[OFFLINE] ✓ Versão local encontrada!");
+                            Log($"[OFFLINE] Executável: {simExe}");
+                            Log($"[OFFLINE] Versão instalada: {local.SimulatorVersion}");
+                            Log("");
+                            Log("[OFFLINE] ╔════════════════════════════════════════╗");
+                            Log("[OFFLINE] ║  INICIANDO VERSÃO LOCAL              ║");
+                            Log("[OFFLINE] ╚════════════════════════════════════════╝");
+                            
+                            ReportStatus($"Iniciando versão local {local.SimulatorVersion}...", 90);
+                            StartSimulator();
+                            
+                            Log("[OFFLINE] ✓ Simulador iniciado com sucesso em modo offline!");
+                            ReportStatus("✓ Iniciado em modo offline", 100);
+                            return 0;
+                        }
+                        else
+                        {
+                            Log($"[OFFLINE] ✗ Executável do simulador não encontrado na pasta build");
+                        }
+                    }
+                    else
+                    {
+                        Log($"[OFFLINE] ✗ Pasta build não existe: {BuildDir}");
+                    }
+                    
+                    Log("");
+                    Log("[OFFLINE] ✗ ERRO: Nenhuma versão local disponível");
+                    Log("[OFFLINE] É necessário conectar à internet pelo menos uma vez");
+                    Log("[OFFLINE] para fazer o download inicial do simulador");
+                    ReportStatus("✗ Sem internet e sem versão local", 20);
                     return 1;
                 }
                 
