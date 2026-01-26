@@ -1,0 +1,186 @@
+[2026-01-26 16:31:59.787] ╔════════════════════════════════════════╗
+[2026-01-26 16:31:59.789] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-26 16:31:59.789] ╚════════════════════════════════════════╝
+[2026-01-26 16:31:59.789] 
+[2026-01-26 16:31:59.789] [INIT] Criando estrutura de diretórios...
+[2026-01-26 16:31:59.790] [INIT] ✓ Diretórios criados/verificados
+[2026-01-26 16:31:59.790] 
+[2026-01-26 16:31:59.790] [INIT] Informações do sistema:
+[2026-01-26 16:31:59.790] [INIT] - BaseDir: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\
+[2026-01-26 16:31:59.792] [INIT] - BuildDir: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\build
+[2026-01-26 16:31:59.792] [INIT] - TempDir: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\temp
+[2026-01-26 16:31:59.792] [INIT] - LocalStatePath: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\local.json
+[2026-01-26 16:31:59.792] 
+[2026-01-26 16:31:59.792] [INIT] Testando permissões de escrita...
+[2026-01-26 16:31:59.793] [INIT] ✓ Permissões de escrita: OK
+[2026-01-26 16:31:59.793] 
+[2026-01-26 16:31:59.793] [AUTH] Verificando autenticação...
+[2026-01-26 16:31:59.794] [GetToken] Procurando token em: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\key.txt
+[2026-01-26 16:31:59.794] [GetToken] ⚠ Arquivo key.txt não encontrado
+[2026-01-26 16:31:59.794] [AUTH] ⚠ ATENÇÃO: Nenhum token configurado!
+[2026-01-26 16:31:59.794] [AUTH]   Coloque o token no arquivo 'key.txt' na pasta do launcher.
+[2026-01-26 16:31:59.794] [AUTH]   Continuando sem autenticação (apenas repositórios públicos)...
+[2026-01-26 16:31:59.795] 
+[2026-01-26 16:31:59.795] [LOCAL] Lendo estado local (local.json)...
+[2026-01-26 16:31:59.795] [LoadLocalState] Lendo arquivo: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\local.json
+[2026-01-26 16:31:59.806] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "2.3.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 1,
+  "LastAccess": "2026-01-26 09:18:45"
+}
+[2026-01-26 16:31:59.810] [LoadLocalState] ✓ LauncherVersion=2.3.0, SimulatorVersion=0.0.0, AccessCount=1
+[2026-01-26 16:31:59.810] [LOCAL] Versão do Launcher instalada: 2.3.0
+[2026-01-26 16:31:59.811] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-26 16:31:59.811] [LOCAL] Total de acessos anteriores: 1
+[2026-01-26 16:31:59.811] [LOCAL] Último acesso: 2026-01-26 09:18:45
+[2026-01-26 16:31:59.811] [LOCAL] Incrementando contador para: 2
+[2026-01-26 16:31:59.812] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-26 16:31:59.812] [SaveLocalState] Arquivo destino: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\local.json
+[2026-01-26 16:31:59.812] [SaveLocalState] Dados:
+[2026-01-26 16:31:59.813] [SaveLocalState]   LauncherVersion: 2.3.0
+[2026-01-26 16:31:59.813] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-26 16:31:59.813] [SaveLocalState]   AccessCount: 2
+[2026-01-26 16:31:59.813] [SaveLocalState]   LastAccess: 2026-01-26 16:31:59
+[2026-01-26 16:31:59.815] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "2.3.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 2,
+  "LastAccess": "2026-01-26 16:31:59"
+}
+[2026-01-26 16:31:59.889] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-26 16:31:59.890] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-26 16:31:59.901] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "2.3.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 2,
+  "LastAccess": "2026-01-26 16:31:59"
+}
+[2026-01-26 16:31:59.901] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-26 16:31:59.901] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-26 16:31:59.902] 
+[2026-01-26 16:31:59.902] [REMOTE] Conectando ao GitHub...
+[2026-01-26 16:31:59.933] [FetchRemote] Conectando à API do GitHub...
+[2026-01-26 16:31:59.933] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-26 16:31:59.961] [FetchRemote] Sem autenticação (repositório deve ser público)
+[2026-01-26 16:31:59.961] [FetchRemote] Enviando requisição...
+[2026-01-26 16:32:00.415] [FetchRemote] ✗ Erro HTTP: NotFound
+[2026-01-26 16:32:00.416] [FetchRemote] Razão: Not Found
+[2026-01-26 16:32:00.417] [REMOTE] ✗ ERRO: Não foi possível obter version.json do GitHub
+[2026-01-26 16:32:00.418] [REMOTE]   Verifique sua conexão com a internet
+[2026-01-26 16:32:00.418] [REMOTE]   Verifique se o token está válido
+[2026-01-26 16:32:00.418] 
+[2026-01-26 16:32:00.418] [OFFLINE] ╔════════════════════════════════════════╗
+[2026-01-26 16:32:00.418] [OFFLINE] ║    MODO OFFLINE ATIVADO              ║
+[2026-01-26 16:32:00.418] [OFFLINE] ╚════════════════════════════════════════╝
+[2026-01-26 16:32:00.419] [OFFLINE] Sem conexão com o GitHub
+[2026-01-26 16:32:00.419] [OFFLINE] Verificando se existe versão local instalada...
+[2026-01-26 16:32:00.419] [OFFLINE] ✗ Pasta build não existe: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\build
+[2026-01-26 16:32:00.419] 
+[2026-01-26 16:32:00.419] [OFFLINE] ✗ ERRO: Nenhuma versão local disponível
+[2026-01-26 16:32:00.419] [OFFLINE] É necessário conectar à internet pelo menos uma vez
+[2026-01-26 16:32:00.420] [OFFLINE] para fazer o download inicial do simulador
+[2026-01-26 16:32:14.481] ╔════════════════════════════════════════╗
+[2026-01-26 16:32:14.483] ║   FORKLIFT LAUNCHER - INICIANDO      ║
+[2026-01-26 16:32:14.483] ╚════════════════════════════════════════╝
+[2026-01-26 16:32:14.484] 
+[2026-01-26 16:32:14.484] [INIT] Criando estrutura de diretórios...
+[2026-01-26 16:32:14.484] [INIT] ✓ Diretórios criados/verificados
+[2026-01-26 16:32:14.484] 
+[2026-01-26 16:32:14.484] [INIT] Informações do sistema:
+[2026-01-26 16:32:14.485] [INIT] - BaseDir: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\
+[2026-01-26 16:32:14.485] [INIT] - BuildDir: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\build
+[2026-01-26 16:32:14.485] [INIT] - TempDir: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\temp
+[2026-01-26 16:32:14.485] [INIT] - LocalStatePath: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\local.json
+[2026-01-26 16:32:14.485] 
+[2026-01-26 16:32:14.485] [INIT] Testando permissões de escrita...
+[2026-01-26 16:32:14.513] [INIT] ✓ Permissões de escrita: OK
+[2026-01-26 16:32:14.514] 
+[2026-01-26 16:32:14.514] [AUTH] Verificando autenticação...
+[2026-01-26 16:32:14.515] [GetToken] Procurando token em: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\key.txt
+[2026-01-26 16:32:14.522] [GetToken] ✓ Token encontrado (comprimento: 93)
+[2026-01-26 16:32:14.523] [AUTH] ✓ Token encontrado (comprimento: 93 caracteres)
+[2026-01-26 16:32:14.523] 
+[2026-01-26 16:32:14.523] [LOCAL] Lendo estado local (local.json)...
+[2026-01-26 16:32:14.524] [LoadLocalState] Lendo arquivo: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\local.json
+[2026-01-26 16:32:14.524] [LoadLocalState] Conteúdo: {
+  "LauncherVersion": "2.3.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 2,
+  "LastAccess": "2026-01-26 16:31:59"
+}
+[2026-01-26 16:32:14.527] [LoadLocalState] ✓ LauncherVersion=2.3.0, SimulatorVersion=0.0.0, AccessCount=2
+[2026-01-26 16:32:14.527] [LOCAL] Versão do Launcher instalada: 2.3.0
+[2026-01-26 16:32:14.527] [LOCAL] Versão do Simulador instalada: 0.0.0
+[2026-01-26 16:32:14.527] [LOCAL] Total de acessos anteriores: 2
+[2026-01-26 16:32:14.528] [LOCAL] Último acesso: 2026-01-26 16:31:59
+[2026-01-26 16:32:14.528] [LOCAL] Incrementando contador para: 3
+[2026-01-26 16:32:14.529] [SaveLocalState] ═══ INÍCIO DA GRAVAÇÃO ═══
+[2026-01-26 16:32:14.529] [SaveLocalState] Arquivo destino: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\local.json
+[2026-01-26 16:32:14.529] [SaveLocalState] Dados:
+[2026-01-26 16:32:14.529] [SaveLocalState]   LauncherVersion: 2.3.0
+[2026-01-26 16:32:14.529] [SaveLocalState]   SimulatorVersion: 0.0.0
+[2026-01-26 16:32:14.529] [SaveLocalState]   AccessCount: 3
+[2026-01-26 16:32:14.530] [SaveLocalState]   LastAccess: 2026-01-26 16:32:14
+[2026-01-26 16:32:14.532] [SaveLocalState] JSON gerado: {
+  "LauncherVersion": "2.3.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 3,
+  "LastAccess": "2026-01-26 16:32:14"
+}
+[2026-01-26 16:32:14.572] [SaveLocalState] ✓ FileStream escrito e flush executado
+[2026-01-26 16:32:14.573] [SaveLocalState] ✓ Arquivo gravado com sucesso
+[2026-01-26 16:32:14.583] [SaveLocalState] Verificação - conteúdo lido: {
+  "LauncherVersion": "2.3.0",
+  "SimulatorVersion": "0.0.0",
+  "AccessCount": 3,
+  "LastAccess": "2026-01-26 16:32:14"
+}
+[2026-01-26 16:32:14.584] [SaveLocalState] ✓ CONFIRMADO - Dados gravados corretamente!
+[2026-01-26 16:32:14.584] [LOCAL] ✓ Contador atualizado com sucesso
+[2026-01-26 16:32:14.584] 
+[2026-01-26 16:32:14.584] [REMOTE] Conectando ao GitHub...
+[2026-01-26 16:32:14.592] [FetchRemote] Conectando à API do GitHub...
+[2026-01-26 16:32:14.593] [FetchRemote] URL: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/contents/version.json?ref=main
+[2026-01-26 16:32:14.606] [FetchRemote] Usando autenticação (token presente)
+[2026-01-26 16:32:14.607] [FetchRemote] Enviando requisição...
+[2026-01-26 16:32:15.006] [FetchRemote] ✓ Resposta recebida (Status: OK)
+[2026-01-26 16:32:15.007] [FetchRemote] Parseando resposta JSON...
+[2026-01-26 16:32:15.007] [FetchRemote] Decodificando Base64...
+[2026-01-26 16:32:15.008] [FetchRemote] version.json decodificado
+[2026-01-26 16:32:15.009] [FetchRemote] Launcher: v2.3.0, asset=Launcher-2.3.0.zip, tag=v2.3.0
+[2026-01-26 16:32:15.009] [FetchRemote] Simulator: v2.1.1, asset=ForkliftSim-1.3.1.zip, tag=v2.1.1
+[2026-01-26 16:32:15.009] [FetchRemote] ✓ version.json processado com sucesso
+[2026-01-26 16:32:15.011] [REMOTE] ✓ Versões remotas obtidas com sucesso:
+[2026-01-26 16:32:15.011] [REMOTE] - Launcher remoto: 2.3.0
+[2026-01-26 16:32:15.012] [REMOTE] - Simulador remoto: 2.1.1
+[2026-01-26 16:32:15.012] 
+[2026-01-26 16:32:15.012] [UPDATE-LAUNCHER] Verificando necessidade de atualização...
+[2026-01-26 16:32:15.012] [IsNewerVersion] Comparando: remoto=2.3.0 vs local=2.3.0 → já atualizado
+[2026-01-26 16:32:15.012] [UPDATE-LAUNCHER] ✓ Launcher já está na versão mais recente (2.3.0)
+[2026-01-26 16:32:15.013] 
+[2026-01-26 16:32:15.013] [UPDATE-SIMULATOR] Verificando simulador...
+[2026-01-26 16:32:15.014] [UPDATE-SIMULATOR] Verificando necessidade de atualização...
+[2026-01-26 16:32:15.014] [UPDATE-SIMULATOR] Versão Local: 0.0.0
+[2026-01-26 16:32:15.014] [UPDATE-SIMULATOR] Versão Remota: 2.1.1
+[2026-01-26 16:32:15.014] [IsNewerVersion] Comparando: remoto=2.1.1 vs local=0.0.0 → ATUALIZAÇÃO NECESSÁRIA
+[2026-01-26 16:32:15.015] [UPDATE-SIMULATOR] ⚠ Simulador desatualizado!
+[2026-01-26 16:32:15.015] [UPDATE-SIMULATOR]   Local:  0.0.0
+[2026-01-26 16:32:15.015] [UPDATE-SIMULATOR]   Remoto: 2.1.1
+[2026-01-26 16:32:15.015] [UPDATE-SIMULATOR] Iniciando processo de atualização...
+[2026-01-26 16:32:15.015] [UPDATE-SIMULATOR] ℹ Sem preferências para backup
+[2026-01-26 16:32:15.015] [UPDATE-SIMULATOR] Baixando simulador v2.1.1...
+[2026-01-26 16:32:15.017] [Download] Iniciando download de asset...
+[2026-01-26 16:32:15.017] [Download] Asset: ForkliftSim-1.3.1.zip
+[2026-01-26 16:32:15.018] [Download] Tag: v2.1.1
+[2026-01-26 16:32:15.018] [Download] Destino: G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\publish\temp\ForkliftSim-2.1.1.zip
+[2026-01-26 16:32:15.018] [Download] Buscando release: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/releases/tags/v2.1.1
+[2026-01-26 16:32:15.567] [Download] ✓ Release encontrada
+[2026-01-26 16:32:15.567] [Download] Procurando asset 'ForkliftSim-1.3.1.zip' na lista...
+[2026-01-26 16:32:15.568] [Download] ✓ Asset encontrado: ForkliftSim-1.3.1.zip
+[2026-01-26 16:32:15.568] [Download] Baixando de: https://api.github.com/repos/IST-VilaMariana/Forklift_Updates/releases/assets/341025545
+[2026-01-26 16:32:16.154] [Download] Tamanho do arquivo: 852,75 MB
+[2026-01-26 16:32:16.155] [Download] Download iniciado...
+[2026-01-26 16:32:40.898] [Download] Progresso: 5,0% (42,65 MB / 852,75 MB)
+[2026-01-26 16:33:07.587] [Download] Progresso: 10,0% (85,28 MB / 852,75 MB)
+[2026-01-26 16:33:40.452] [Download] Progresso: 15,0% (127,92 MB / 852,75 MB)
