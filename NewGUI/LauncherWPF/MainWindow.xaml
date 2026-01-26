@@ -485,13 +485,23 @@
             Grid.Row="9" - Décima linha (rodapé)
             Botão que muda de "Iniciar" para "Prosseguir" conforme o estado
         -->
-        <StackPanel Grid.Row="9" Margin="0,8,0,20" HorizontalAlignment="Center">
+        <Grid Grid.Row="9" Margin="0,8,0,20">
             <Button x:Name="StartButton" 
                     Content="INICIAR" 
                     Style="{StaticResource ModernButton}" 
                     Width="200" 
                     Height="50" 
-                    Click="StartButton_Click"/>
-        </StackPanel>
+                    Click="StartButton_Click"
+                    HorizontalAlignment="Center"/>
+            
+            <!-- Versão do Launcher -->
+            <TextBlock x:Name="VersionText"
+                       Text="v1.0.0" 
+                       FontSize="10" 
+                       Foreground="#666666" 
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Bottom"
+                       Margin="0,0,20,5"/>
+        </Grid>
     </Grid>
 </Window>

@@ -1,0 +1,7 @@
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\LauncherWPF.exe
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\launcher.config.json
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\SENAI_São_Paulo_logo.png
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\LauncherWPF.dll
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\LauncherWPF.deps.json
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\LauncherWPF.runtimeconfig.json
+G:\Projects\Backup\GIT\Forklift_Updates\NewGUI\LauncherWPF\publish\LauncherWPF.pdb

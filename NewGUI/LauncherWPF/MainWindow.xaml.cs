@@ -58,6 +58,10 @@ namespace ForkliftLauncherWPF
             // Aplica configurações à interface
             ApplyConfiguration();
             
+            // Define versão do launcher
+            var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            VersionText.Text = $"v{version?.Major}.{version?.Minor}.{version?.Build}";
+            
             // Estado inicial da interface
             StatusText.Text = "Aguardando início...";
             ProgressBar.Value = 0;
@@ -74,6 +78,7 @@ namespace ForkliftLauncherWPF
             // Log inicial no console de debug
             LogToTextBox($"=== {_config.ApplicationName} LAUNCHER INICIADO ===");
             LogToTextBox($"Data/Hora: {DateTime.Now:dd/MM/yyyy HH:mm:ss}");
+            LogToTextBox($"Versão: {VersionText.Text}");
             LogToTextBox("Aguardando comando do usuário...");
             
             // Registra evento de redimensionamento para ajustar escala

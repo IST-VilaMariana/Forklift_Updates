@@ -1,0 +1,26 @@
+{
+  "applicationName": "Forklift Launcher",
+  "applicationSubtitle": "SISTEMA DE INICIALIZAÇÃO",
+  "companyName": "Company Name",
+  "companyLogoPath": "SENAI_São_Paulo_logo.png",
+  "gitHubRepository": {
+    "owner": "seu-usuario",
+    "repoName": "seu-repositorio",
+    "branch": "main"
+  },
+  "theme": {
+    "primaryColor": "#cc0000",
+    "secondaryColor": "#ff0000",
+    "backgroundColor": "#1a1a1a",
+    "darkBackgroundColor": "#0d0d0d",
+    "textColor": "#ffffff",
+    "logColor": "#00ff00"
+  },
+  "ui": {
+    "windowTitle": "Forklift Launcher",
+    "windowWidth": 900,
+    "windowHeight": 700,
+    "showLogoLeft": true,
+    "logsExpandedByDefault": false
+  }
+}
